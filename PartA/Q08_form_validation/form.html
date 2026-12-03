@@ -1,0 +1,24 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <title>Q8 - Form Validation</title>
+  <script type="text/javascript" src="validate.js"></script>
+</head>
+<body>
+  <h2>Personal Details</h2>
+
+  <!-- onsubmit runs validateForm() when Submit is clicked -->
+  <form id="myForm" action="" onsubmit="return validateForm();">
+    <p>
+      Last name:      <input type="text" id="lastName"      onchange="checkLastName();" /><br /><br />
+      First name:     <input type="text" id="firstName"     onchange="checkFirstName();" /><br /><br />
+      Middle initial: <input type="text" id="middleInitial" onchange="checkMiddleInitial();" maxlength="1" /><br /><br />
+      Age:            <input type="text" id="age"           onchange="checkAge();" /><br /><br />
+      Weight (kg):    <input type="text" id="weight"        onchange="checkWeight();" /><br /><br />
+      <input type="submit" value="Submit" />
+      <input type="reset"  value="Reset" />
+    </p>
+  </form>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Q9 - Anonymous Functions</title>
+</head>
+<body>
+  <h2>Q9: Anonymous Functions</h2>
+
+  <script>
+    // A. anonymous function (a function with NO name) stored in a variable
+    let sum = function (a, b) {
+      return a + b;
+    };
+
+    // B. another anonymous function: even or odd?
+    let evenOdd = function (n) {
+      if (n % 2 === 0) {          // % gives the remainder. remainder 0 when divided by 2 -> even
+        return "Even";
+      } else {
+        return "Odd";
+      }
+    };
+
+    // read numbers from the user (prompt gives text, Number() turns it into a number)
+    let x = Number(prompt("Enter first number for SUM:"));
+    let y = Number(prompt("Enter second number for SUM:"));
+    let n = Number(prompt("Enter a number to check EVEN or ODD:"));
+
+    // C. show both results on the page AND in the console
+    document.write("Sum of " + x + " and " + y + " is " + sum(x, y) + "<br>");
+    document.write(n + " is " + evenOdd(n));
+
+    console.log("Sum of " + x + " and " + y + " is " + sum(x, y));
+    console.log(n + " is " + evenOdd(n));
+  </script>
+</body>
+</html>

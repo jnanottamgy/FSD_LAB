@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Q6 - notBad()</title>
+</head>
+<body>
+  <h2>Q6: notBad(sentence)</h2>
+
+  <script>
+    // If "bad" comes AFTER "not", replace the whole "not ... bad" part with "good".
+    // Otherwise return the sentence unchanged.
+    function notBad(sentence) {
+      let notIndex = sentence.indexOf("not");   // position of first "not"  (-1 if missing)
+      let badIndex = sentence.indexOf("bad");   // position of first "bad"  (-1 if missing)
+
+      if (notIndex !== -1 && badIndex !== -1 && badIndex > notIndex) {
+        // part before "not"  +  "good"  +  part after "bad"  ("bad" is 3 letters long)
+        return sentence.slice(0, notIndex) + "good" + sentence.slice(badIndex + 3);
+      }
+      return sentence;                          // wrong order or missing: no change
+    }
+
+    // ---- test it ----
+    document.write(notBad("This dinner is not that bad!") + "<br>");  // This dinner is good!
+    document.write(notBad("This movie is not so bad!") + "<br>");     // This movie is good!
+    document.write(notBad("This dinner is bad!") + "<br>");           // This dinner is bad!
+
+    console.log(notBad("This dinner is not that bad!"));
+    console.log(notBad("This dinner is bad!"));
+  </script>
+</body>
+</html>

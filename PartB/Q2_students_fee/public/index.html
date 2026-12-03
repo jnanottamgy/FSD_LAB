@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Student Exam Fee</title>
+</head>
+<body>
+  <h1>Student Details</h1>
+
+  <form method="post" action="/students">
+    Student Name: <input type="text"   name="Student_name" required><br><br>
+    USN:          <input type="text"   name="USN" required><br><br>
+    Semester:     <input type="number" name="Semester" required><br><br>
+    Exam Fee:     <input type="number" name="Exam_fee"> (leave empty or 0 if not paid)<br><br>
+    <button type="submit">Save Student</button>
+  </form>
+
+  <h2>Remove students who have not paid</h2>
+  <form method="post" action="/students/delete-unpaid">
+    <button type="submit">Delete all unpaid students</button>
+  </form>
+
+  <p><a href="/students">Show all students</a></p>
+</body>
+</html>

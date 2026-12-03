@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Q4 - pluralize()</title>
+</head>
+<body>
+  <h2>Q4: pluralize(noun, number)</h2>
+
+  <script>
+    // pluralize("cat", 5) -> "5 cats"     pluralize("dog", 1) -> "1 dog"
+    function pluralize(noun, number) {
+      // words that do NOT just add "s" (bonus part of the question)
+      let special = { sheep: "sheep", goose: "geese", mouse: "mice",
+                      child: "children", person: "people", fish: "fish" };
+
+      if (number === 1) {
+        return number + " " + noun;             // exactly one: no change
+      }
+      if (special[noun] !== undefined) {
+        return number + " " + special[noun];    // special word: look it up
+      }
+      return number + " " + noun + "s";         // normal word: add "s"
+    }
+
+    // ---- call it a few times and show the results ----
+    document.write(pluralize("cat", 5) + "<br>");     // 5 cats
+    document.write(pluralize("dog", 1) + "<br>");     // 1 dog
+    document.write(pluralize("sheep", 3) + "<br>");   // 3 sheep
+    document.write(pluralize("goose", 2) + "<br>");   // 2 geese
+    document.write(pluralize("book", 0) + "<br>");    // 0 books
+
+    console.log(pluralize("cat", 5));
+    console.log(pluralize("dog", 1));
+  </script>
+</body>
+</html>

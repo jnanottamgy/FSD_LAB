@@ -1,0 +1,3042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FSD Lab Exam Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: a patient senior who has sat this lab, talking to a friend who starts from nothing tonight
+IDEA: one page that takes you from zero to passing the 23CSL57 lab exam at 11:00 tomorrow
+PICTURE: the countdown and the hour-by-hour plan, big hanging times like a station timetable
+COLOUR and TYPE: planning office: stone paper, black ink, brick for "now" and traps, white panels; Schibsted Grotesk, JetBrains Mono for code
+LAYOUT: one reading column, a row of section links, tables for routes and recipes, code panels with Copy buttons
+*/
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#e7e4df, #171513);
+  --panel: light-dark(#ffffff, #211e1b);
+  --ink: light-dark(#141210, #ece8e2);
+  --muted: light-dark(#5c574f, #aaa39a);
+  --rule: light-dark(#cbc5bc, #3a3530);
+  --brick: light-dark(#c8371e, #ef6d52);
+  --brick-soft: light-dark(#f5dfd8, #3b231c);
+  --code-bg: light-dark(#f5f3ef, #1b1916);
+  --comment: light-dark(#7a7268, #948b80);
+  --font: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, "Courier New", monospace;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1rem; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 1.25rem; }
+a { color: var(--brick); text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+h1, h2, h3, h4 { font-family: var(--font); font-weight: 700; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.1rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.6rem, 3.6vw, 2.2rem); letter-spacing: -0.01em; margin: 0 0 .8rem; }
+h3 { font-size: 1.35rem; margin: 2rem 0 .6rem; }
+h4 { font-size: 1.08rem; margin: 1.4rem 0 .4rem; }
+p { margin: .6rem 0; }
+ul, ol { padding-left: 1.4rem; margin: .6rem 0; }
+li { margin: .3rem 0; }
+b, strong { font-weight: 700; }
+small { color: var(--muted); }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
+
+/* top */
+.top { padding: 2.6rem 0 1.4rem; }
+.kicker { color: var(--muted); font-size: .95rem; margin: 0 0 .8rem; }
+.lede { font-size: 1.15rem; max-width: 46rem; margin: 1rem 0 0; }
+.count {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.2rem;
+  margin: 1.6rem 0 0; padding: 1rem 1.2rem; background: var(--panel);
+  border: 1px solid var(--rule); border-radius: 8px;
+}
+.count-num { font-size: clamp(2rem, 6vw, 3rem); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--brick); line-height: 1; }
+.count-label { color: var(--muted); }
+.count-now { flex-basis: 100%; font-size: .98rem; }
+
+/* section links */
+.sections {
+  display: flex; gap: .2rem; overflow-x: auto; white-space: nowrap;
+  padding: .55rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  background: var(--bg); scrollbar-width: thin;
+}
+.sections a {
+  color: var(--ink); text-decoration: none; padding: .3rem .6rem; border-radius: 5px; font-weight: 500; font-size: .95rem;
+}
+.sections a:hover { background: var(--panel); }
+.sections a.on { background: var(--ink); color: var(--bg); }
+@media (min-width: 900px) {
+  .sections { position: sticky; top: 0; z-index: 5; }
+  html { scroll-padding-top: 4rem; }
+}
+
+/* sections */
+section { padding: 2.6rem 0 1rem; border-top: 1px solid var(--rule); }
+section:first-of-type { border-top: 0; }
+.sub { color: var(--muted); font-size: 1.05rem; margin-top: -.3rem; }
+
+/* panels */
+.panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 1rem 1.2rem; margin: 1rem 0; }
+.panel > :first-child { margin-top: 0; }
+.panel > :last-child { margin-bottom: 0; }
+.trap { background: var(--brick-soft); border: 1px solid var(--brick); border-radius: 8px; padding: .9rem 1.2rem; margin: 1rem 0; }
+.trap > :first-child { margin-top: 0; }
+.trap > :last-child { margin-bottom: 0; }
+.trap-title { color: var(--brick); font-weight: 700; }
+
+/* tables */
+.table-wrap { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
+table { width: 100%; border-collapse: collapse; font-size: .96rem; }
+th, td { text-align: left; vertical-align: top; padding: .55rem .75rem; border-bottom: 1px solid var(--rule); }
+tr:last-child td { border-bottom: 0; }
+th { font-weight: 700; background: light-dark(#f1eee9, #1c1a17); }
+td code { white-space: nowrap; }
+td.wrapcode code { white-space: normal; }
+
+/* code: ligatures off so >= => !== look exactly as typed */
+code, pre, kbd, .code-name { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+code { font-family: var(--mono); font-size: .86em; background: var(--code-bg); padding: .08em .32em; border-radius: 4px; border: 1px solid light-dark(#e6e2db, #2c2824); }
+.code { background: var(--code-bg); border: 1px solid var(--rule); border-radius: 8px; margin: 1rem 0; overflow: hidden; }
+.code-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .35rem .5rem .35rem .9rem; border-bottom: 1px solid var(--rule); font-size: .85rem; color: var(--muted); min-height: 2.3rem; }
+.code-name { font-family: var(--mono); font-size: .82rem; }
+.copy {
+  font: inherit; font-family: var(--font); font-size: .82rem; font-weight: 700; padding: .25rem .8rem;
+  border: 1px solid var(--rule); background: var(--panel); color: var(--ink); border-radius: 5px; cursor: pointer;
+}
+.copy:hover { border-color: var(--ink); }
+.code pre { margin: 0; padding: .9rem 1rem; overflow-x: auto; }
+.code pre code { background: none; border: 0; padding: 0; font-size: .84rem; line-height: 1.6; white-space: pre; display: block; }
+.c { color: var(--comment); font-style: italic; }
+.term { background: #1d1b19; border-color: #1d1b19; }
+.term .code-head { color: #b9b2a8; border-color: #3a3632; }
+.term pre code { color: #ece7e0; }
+.term .pass { color: #ffffff; }
+.term .fail { color: #ff8f73; }
+
+/* details */
+details { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 0 1rem; margin: .9rem 0; }
+details[open] { padding-bottom: .6rem; }
+summary { cursor: pointer; font-weight: 700; padding: .65rem 0; }
+details > :not(summary):first-of-type { margin-top: .2rem; }
+
+/* plan */
+.plan { list-style: none; padding: 0; margin: 1.2rem 0; }
+.plan .day { font-weight: 700; font-size: 1.15rem; margin: 1.6rem 0 .5rem; padding: 0; color: var(--ink); }
+.plan .day:first-child { margin-top: .5rem; }
+.block {
+  display: grid; grid-template-columns: 7.2rem 1fr; gap: 0 1.1rem; margin: 0; padding: .9rem .9rem .9rem 0;
+  border-top: 1px solid var(--rule);
+}
+.when { font-size: 1.9rem; font-weight: 700; line-height: 1; text-align: right; padding-top: .15rem; }
+.when small { display: block; font-size: .8rem; font-weight: 500; margin-top: .35rem; }
+.what h4 { margin: 0 0 .25rem; font-size: 1.12rem; }
+.what p { margin: .25rem 0; }
+.what .done { display: inline-flex; align-items: center; gap: .45rem; margin-top: .35rem; font-size: .92rem; color: var(--muted); cursor: pointer; }
+.what .done input { width: 1.05rem; height: 1.05rem; accent-color: var(--brick); }
+.block.past { opacity: .62; }
+.block.now { background: var(--brick-soft); border-radius: 8px; border-top-color: transparent; }
+.block.now .when { color: var(--brick); }
+.tag { display: inline-block; font-size: .75rem; font-weight: 700; color: var(--panel); background: var(--brick); padding: .05rem .45rem; border-radius: 4px; vertical-align: middle; margin-left: .4rem; }
+.block.checked h4 { text-decoration: line-through; text-decoration-thickness: 2px; }
+@media (max-width: 620px) {
+  body { font-size: 16px; }
+  .block { grid-template-columns: 4.9rem 1fr; gap: 0 .8rem; }
+  .when { font-size: 1.35rem; }
+}
+
+/* questions */
+.q { border-top: 1px solid var(--rule); margin-top: 2.2rem; padding-top: .4rem; }
+.q h3 { margin-top: 1.2rem; }
+.ask { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: .8rem 1rem; }
+.label { font-weight: 700; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 700px) { .grid2 { grid-template-columns: 1fr; } }
+kbd { font-family: var(--mono); font-size: .82em; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; padding: .02em .35em; background: var(--panel); }
+footer { padding: 2.5rem 0 4rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .95rem; }
+@media print {
+  .sections, .copy { display: none; }
+  body { background: #fff; color: #000; }
+  details { border: 0; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="kicker">Ramaiah Institute of Technology · CSE · 23CSL57 Full Stack Development Laboratory · CIE</p>
+  <h1>FSD Lab: from zero to the exam at 11:00 tomorrow</h1>
+  <p class="lede">One page with everything you need: what the exam will look like, an hour-by-hour plan, setting up your Windows laptop, how to use the practice kits, every program in the list explained from scratch, and what to do in the exam hall.</p>
+  <div class="count" id="countdown">
+    <span class="count-num" id="countNum">--</span>
+    <span class="count-label" id="countLabel">until the exam · Friday 4 December, 11:00 AM IST</span>
+    <span class="count-now" id="countNow"></span>
+  </div>
+</header>
+
+<nav class="sections" id="sectionNav" aria-label="Sections">
+  <a href="#start">Read first</a>
+  <a href="#plan">Plan</a>
+  <a href="#setup">Setup</a>
+  <a href="#kits">Practice kits</a>
+  <a href="#basics">Coding basics</a>
+  <a href="#parta">Part A</a>
+  <a href="#node">Node + MongoDB</a>
+  <a href="#partb">Part B</a>
+  <a href="#drills">Drills</a>
+  <a href="#exam">Exam day</a>
+  <a href="#cheat">Cheat sheet</a>
+  <a href="#fix">Fixes</a>
+  <a href="#viva">Viva</a>
+</nav>
+
+<main>
+
+<!-- ===================================================== READ FIRST -->
+<section id="start">
+  <h2>Read this first</h2>
+  <p class="sub">Ten minutes. It tells you what the exam is and what to spend your hours on.</p>
+
+  <h3>What the exam will probably look like</h3>
+  <p>Usually the program list is the question paper. This time the teachers added: <b>"Prepare similarly like Q10 and Part B (almost similar, not sure)."</b></p>
+  <p>The practice-session video you were sent explains the rest. The exam runs on <b>QuizBeacon</b>, a website where you get:</p>
+  <ul>
+    <li>a <b>Brief</b>: the question, written out in detail, with the exact names you must use and worked examples;</li>
+    <li><b>starter files</b> with <code>TODO</code> comments showing what to fill in;</li>
+    <li><b>automatic tests</b> that print PASS or FAIL for each rule. Some tests are hidden: you only see how many passed.</li>
+  </ul>
+  <p>The two <b>practice kits</b> in the Drive folder are an offline copy of exactly that setup. In the video the presenter says the exam subject will be different (not "inventory" or "day number") but <i>"the procedures are going to be the same"</i>. So expect:</p>
+  <div class="grid2">
+    <div class="panel">
+      <p class="label">A closures web page (like Q10 and Q2)</p>
+      <p>A page is given with a text box, a button and an answer box. You write <code>script.js</code>: a function that keeps something private and returns another function, and a button click that uses it.</p>
+    </div>
+    <div class="panel">
+      <p class="label">An Express + MongoDB app (like Part B)</p>
+      <p>You write <code>server.js</code> (routes that store, list, filter, update or delete records in MongoDB) and a form in <code>public/index.html</code>.</p>
+    </div>
+  </div>
+
+  <h3>What to learn, in this order</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Priority</th><th>What</th><th>Program list</th><th>Practice kit</th></tr>
+    <tr><td><b>Must</b></td><td>Closure page: read a box, convert, write a box. Counters with private variables.</td><td>Q10, Q2, Q3</td><td>Day Number to Day Name</td></tr>
+    <tr><td><b>Must</b></td><td>Express + MongoDB app with a form and routes</td><td>Part B Q1, Q2, Q3, Q4</td><td>Inventory Low Stock Tracker</td></tr>
+    <tr><td>Should</td><td>Short JavaScript functions</td><td>Q1, Q4, Q6, Q9</td><td>none</td></tr>
+    <tr><td>Should</td><td>Node basics: <code>npm start</code>, modules</td><td>Q5, Q7</td><td>none</td></tr>
+    <tr><td>Good to know</td><td>XHTML form with alert validation</td><td>Q8</td><td>none</td></tr>
+  </table></div>
+
+  <h3>Three rules that win this exam</h3>
+  <ol>
+    <li><b>Use the exact names from the Brief.</b> Box IDs, function names, routes, field names, and texts like <code>Bad Number</code>. The tests look for them letter by letter; <code>itemID</code> is not <code>itemId</code>.</li>
+    <li><b>Anything typed into a page or a form arrives as text.</b> <code>"5"</code> is not <code>5</code>. Use <code>Number(...)</code> before you store or compare numbers.</li>
+    <li><b>Run the tests early and often.</b> Each FAIL line tells you what the test did, what it expected and what it got.</li>
+  </ol>
+
+  <h3>How to use this page</h3>
+  <ul>
+    <li>The <a href="#plan">plan</a> has tick boxes. They are saved in this browser, so you can close the page and come back.</li>
+    <li>Every code box has a <b>Copy</b> button. While learning, <b>type</b> the code instead of pasting: your fingers need to know it tomorrow.</li>
+    <li>Click any <b>Line by line</b> box to open the explanation.</li>
+    <li>All the code is also in a folder you can download (see <a href="#setup">Setup, step 4</a>). This page is in it as <code>STUDY_GUIDE.html</code> and works without internet.</li>
+  </ul>
+</section>
+
+<!-- ===================================================== PLAN -->
+<section id="plan">
+  <h2>The plan: now until 11:00 tomorrow</h2>
+  <p class="sub">All times are IST. The block you should be on is highlighted. Tick each one off when it's done.</p>
+
+  <ol class="plan" id="planList">
+    <li class="day">Thursday 3 December</li>
+
+    <li class="block" data-start="2026-12-03T12:30" data-end="2026-12-03T13:15">
+      <div class="when">12:30<small>to 1:15 PM</small></div>
+      <div class="what">
+        <h4>Set up your laptop</h4>
+        <p>Install Node.js and VS Code, download the two practice kits and this guide's code folder. Run <code>.\test.cmd</code> once in each kit. It will fail because you haven't written anything yet. That's expected: it proves the tester works.</p>
+        <p><a href="#setup">Setup</a> · <a href="#kits">Practice kits</a></p>
+        <label class="done"><input type="checkbox" data-key="setup"> Done</label>
+      </div>
+    </li>
+
+    <li class="block" data-start="2026-12-03T13:15" data-end="2026-12-03T13:45">
+      <div class="when">1:15<small>to 1:45 PM</small></div>
+      <div class="what"><h4>Lunch</h4><p>Away from the screen.</p>
+        <label class="done"><input type="checkbox" data-key="lunch"> Done</label></div>
+    </li>
+
+    <li class="block" data-start="2026-12-03T13:45" data-end="2026-12-03T15:00">
+      <div class="when">1:45<small>to 3:00 PM</small></div>
+      <div class="what">
+        <h4>Coding from zero</h4>
+        <p>Read <a href="#basics">Coding basics</a>. Open Chrome, press <kbd>F12</kbd>, click <b>Console</b>, and type every small example yourself. Don't move on until the closures example at the end makes sense.</p>
+        <label class="done"><input type="checkbox" data-key="basics"> Done</label>
+      </div>
+    </li>
+
+    <li class="block" data-start="2026-12-03T15:00" data-end="2026-12-03T16:30">
+      <div class="when">3:00<small>to 4:30 PM</small></div>
+      <div class="what">
+        <h4>Closures: the most important Part A</h4>
+        <p><a href="#a10">Q10</a> first, then <a href="#a2">Q2</a>, then <a href="#a3">Q3</a>. Then the <b>Day Number kit</b>: type <code>script.js</code> yourself until the tester says <i>Every case passes</i>.</p>
+        <label class="done"><input type="checkbox" data-key="closures"> Done</label>
+      </div>
+    </li>
+
+    <li class="block" data-start="2026-12-03T16:30" data-end="2026-12-03T16:45">
+      <div class="when">4:30<small>to 4:45 PM</small></div>
+      <div class="what"><h4>Break</h4><p>Walk, water, no phone scrolling.</p>
+        <label class="done"><input type="checkbox" data-key="break1"> Done</label></div>
+    </li>
+
+    <li class="block" data-start="2026-12-03T16:45" data-end="2026-12-03T18:15">
+      <div class="when">4:45<small>to 6:15 PM</small></div>
+      <div class="what">
+        <h4>The rest of Part A</h4>
+        <p><a href="#a1">Q1</a>, <a href="#a4">Q4</a>, <a href="#a6">Q6</a>, <a href="#a9">Q9</a> (browser), then <a href="#a5">Q5</a> (<code>npm start</code>), <a href="#a7">Q7</a> (modules), <a href="#a8">Q8</a> (form validation). Run each one once and read its explanation.</p>
+        <label class="done"><input type="checkbox" data-key="parta"> Done</label>
+      </div>
+    </li>
+
+    <li class="block" data-start="2026-12-03T18:15" data-end="2026-12-03T19:00">
+      <div class="when">6:15<small>to 7:00 PM</small></div>
+      <div class="what">
+        <h4>Node, Express and MongoDB from zero</h4>
+        <p>Read <a href="#node">Node + MongoDB</a> slowly. Learn the skeleton and the recipe table: they answer every Part B question.</p>
+        <label class="done"><input type="checkbox" data-key="node"> Done</label>
+      </div>
+    </li>
+
+    <li class="block" data-start="2026-12-03T19:00" data-end="2026-12-03T19:45">
+      <div class="when">7:00<small>to 7:45 PM</small></div>
+      <div class="what"><h4>Dinner</h4>
+        <label class="done"><input type="checkbox" data-key="dinner"> Done</label></div>
+    </li>
+
+    <li class="block" data-start="2026-12-03T19:45" data-end="2026-12-03T21:15">
+      <div class="when">7:45<small>to 9:15 PM</small></div>
+      <div class="what">
+        <h4>Inventory kit</h4>
+        <p>Read its Brief. Type <code>server.js</code> and the form yourself, using the recipe table. Run <code>.\test.cmd</code> until every case passes. Then delete your code and do it again from memory.</p>
+        <label class="done"><input type="checkbox" data-key="inventory"> Done</label>
+      </div>
+    </li>
+
+    <li class="block" data-start="2026-12-03T21:15" data-end="2026-12-03T22:45">
+      <div class="when">9:15<small>to 10:45 PM</small></div>
+      <div class="what">
+        <h4>Part B, Q1 to Q4</h4>
+        <p>For each one: read the question, look at its route table, type it, run it with the <a href="#trick">kit trick</a>, then run <code>node check.js</code>. About 20 minutes each.</p>
+        <label class="done"><input type="checkbox" data-key="partb"> Done</label>
+      </div>
+    </li>
+
+    <li class="block" data-start="2026-12-03T22:45" data-end="2026-12-03T23:00">
+      <div class="when">10:45<small>to 11:00 PM</small></div>
+      <div class="what"><h4>Break</h4>
+        <label class="done"><input type="checkbox" data-key="break2"> Done</label></div>
+    </li>
+
+    <li class="block" data-start="2026-12-03T23:00" data-end="2026-12-04T00:00">
+      <div class="when">11:00<small>to 12:00 AM</small></div>
+      <div class="what">
+        <h4>Blank-page drill</h4>
+        <p>Close this page. In a fresh copy of each kit, write the Day Number script and the Inventory server <b>from memory</b>. Run the tests, then compare with the answers and fix. If time is left, do <a href="#drills">Drill A1 and B1</a>.</p>
+        <label class="done"><input type="checkbox" data-key="blank1"> Done</label>
+      </div>
+    </li>
+
+    <li class="block" data-start="2026-12-04T00:00" data-end="2026-12-04T00:30">
+      <div class="when">12:00<small>to 12:30 AM</small></div>
+      <div class="what">
+        <h4>Read the exam steps, then sleep</h4>
+        <p>Read <a href="#exam">Exam day</a> and the <a href="#cheat">Cheat sheet</a> once. Charge your laptop and phone. Lights off by 12:30.</p>
+        <label class="done"><input type="checkbox" data-key="wind"> Done</label>
+      </div>
+    </li>
+
+    <li class="day">Friday 4 December</li>
+
+    <li class="block" data-start="2026-12-04T00:30" data-end="2026-12-04T07:00">
+      <div class="when">12:30<small>to 7:00 AM</small></div>
+      <div class="what">
+        <h4>Sleep</h4>
+        <p>Six and a half hours of sleep beats three more hours of tired reading. Your brain stores what you practised while you sleep.</p>
+        <label class="done"><input type="checkbox" data-key="sleep"> Done</label>
+      </div>
+    </li>
+
+    <li class="block" data-start="2026-12-04T07:00" data-end="2026-12-04T07:30">
+      <div class="when">7:00<small>to 7:30 AM</small></div>
+      <div class="what"><h4>Wake up, breakfast</h4>
+        <label class="done"><input type="checkbox" data-key="breakfast"> Done</label></div>
+    </li>
+
+    <li class="block" data-start="2026-12-04T07:30" data-end="2026-12-04T08:30">
+      <div class="when">7:30<small>to 8:30 AM</small></div>
+      <div class="what">
+        <h4>Timed warm-up</h4>
+        <p>Day Number kit from a blank <code>script.js</code>: aim for 15 minutes. Inventory kit from a blank <code>server.js</code>: aim for 30 minutes. Use a timer.</p>
+        <label class="done"><input type="checkbox" data-key="warmup"> Done</label>
+      </div>
+    </li>
+
+    <li class="block" data-start="2026-12-04T08:30" data-end="2026-12-04T09:30">
+      <div class="when">8:30<small>to 9:30 AM</small></div>
+      <div class="what">
+        <h4>Your weakest one, from blank</h4>
+        <p>Pick the Part B question you found hardest last night and write it again without looking. Then <a href="#drills">Drill A2</a>.</p>
+        <label class="done"><input type="checkbox" data-key="weak"> Done</label>
+      </div>
+    </li>
+
+    <li class="block" data-start="2026-12-04T09:30" data-end="2026-12-04T10:15">
+      <div class="when">9:30<small>to 10:15 AM</small></div>
+      <div class="what">
+        <h4>Cheat sheet, viva, leave</h4>
+        <p>Read the <a href="#cheat">Cheat sheet</a> and the <a href="#viva">Viva questions</a> on the way.</p>
+        <label class="done"><input type="checkbox" data-key="viva"> Done</label>
+      </div>
+    </li>
+
+    <li class="block" data-start="2026-12-04T10:15" data-end="2026-12-04T11:00">
+      <div class="when">10:15<small>to 11:00 AM</small></div>
+      <div class="what">
+        <h4>At the lab</h4>
+        <p>Find your seat, check the system works, breathe. No new topics now.</p>
+        <label class="done"><input type="checkbox" data-key="arrive"> Done</label>
+      </div>
+    </li>
+
+    <li class="block" data-start="2026-12-04T11:00" data-end="2026-12-04T14:00">
+      <div class="when">11:00<small>exam</small></div>
+      <div class="what">
+        <h4>Exam</h4>
+        <p>Follow <a href="#exam">Exam day</a> step by step.</p>
+        <label class="done"><input type="checkbox" data-key="exam"> Done</label>
+      </div>
+    </li>
+  </ol>
+
+  <div class="panel">
+    <p class="label">Running late?</p>
+    <p>Cut in this order: Q8, then Q7, then Q5, then the drills. <b>Never cut:</b> setup, the Day Number kit, the Inventory kit, Q10, Part B Q1 to Q4, and sleep.</p>
+  </div>
+</section>
+
+
+<!-- ===================================================== SETUP -->
+<section id="setup">
+  <h2>Set up your Windows laptop</h2>
+  <p class="sub">About 30 minutes, most of it downloading. Do this first.</p>
+
+  <h3>Step 1. Install Node.js</h3>
+  <p>Node.js runs JavaScript outside the browser. You need it for Q5, Q7, all of Part B, and for the practice testers. It also installs <b>npm</b>, which downloads packages such as Express.</p>
+  <ol>
+    <li>Go to <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a> and download the <b>LTS</b> version for Windows (the <code>.msi</code> installer).</li>
+    <li>Run it and keep clicking <b>Next</b>. Keep every default.</li>
+    <li>On the screen <i>Tools for Native Modules</i>, leave the box <b>unticked</b>. You don't need it and it takes a long time.</li>
+  </ol>
+
+  <h3>Step 2. Install VS Code</h3>
+  <ol>
+    <li>Go to <a href="https://code.visualstudio.com" target="_blank" rel="noopener">code.visualstudio.com</a> and click <b>Download for Windows</b>.</li>
+    <li>Run the installer. On <i>Select Additional Tasks</i>, tick <b>Add "Open with Code" action to Windows Explorer file context menu</b> and <b>Add to PATH</b>.</li>
+  </ol>
+
+  <h3>Step 3. Download the practice kits</h3>
+  <ol>
+    <li>Make a folder on your Desktop called <code>FSD</code>.</li>
+    <li>Open the practice Drive link you were sent. Switch to list view, open the <b>Windows</b> folder and download both zips: <b>Day Number to Day Name (Closures)</b> and <b>Inventory Low Stock Tracker</b>.</li>
+    <li>Move both zips into <code>FSD</code>. Right-click each one, choose <b>Extract All…</b>, then <b>Extract</b>. Always work in the extracted folder, never inside the zip.</li>
+  </ol>
+
+  <h3>Step 4. Download this guide's code</h3>
+  <p>Everything on this page, as real files you can run: <a href="https://github.com/jnanottamgy/FSD_LAB/archive/refs/heads/claude/zen-brahmagupta-dj1v28.zip" target="_blank" rel="noopener">download the zip</a> (or open the <a href="https://github.com/jnanottamgy/FSD_LAB/tree/claude/zen-brahmagupta-dj1v28" target="_blank" rel="noopener">folder on GitHub</a>). Extract it into <code>FSD</code>.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Folder</th><th>What's inside</th></tr>
+    <tr><td><code>PartA</code></td><td>Q01 to Q10, one folder each, all tested</td></tr>
+    <tr><td><code>PartB</code></td><td>Q1 to Q4 Express + MongoDB apps, each with a <code>check.js</code> self-checker</td></tr>
+    <tr><td><code>Practice</code></td><td>Answers for both practice kits, and the extra <a href="#drills">drills</a></td></tr>
+    <tr><td><code>STUDY_GUIDE.html</code></td><td>This page. Double-click to open it, even without internet.</td></tr>
+  </table></div>
+
+  <h3>Step 5. Open a folder in VS Code and open the terminal</h3>
+  <ol>
+    <li>In VS Code: <b>File → Open Folder…</b> and pick a kit folder: the one that has <code>Brief.pdf</code> and <code>test.cmd</code> directly inside it. (Or right-click the folder in Windows Explorer and choose <b>Open with Code</b>.)</li>
+    <li>If it asks <i>Do you trust the authors of the files in this folder?</i>, click <b>Yes, I trust the authors</b>.</li>
+    <li>Open the terminal: menu <b>Terminal → New Terminal</b>, or <kbd>Ctrl</kbd> + <kbd>`</kbd> (the key left of 1). A panel opens at the bottom showing something like <code>PS C:\Users\you\Desktop\FSD\...&gt;</code>. <b>PS</b> means PowerShell; the path is the folder you're in.</li>
+    <li>Type <code>node -v</code> and press <kbd>Enter</kbd>. A version like <code>v22.12.0</code> means Node works. If you get <i>'node' is not recognized</i>, close VS Code completely and open it again (it has to restart after installing Node).</li>
+  </ol>
+
+  <h4>The only terminal commands you need</h4>
+  <div class="table-wrap"><table>
+    <tr><th>To do this</th><th>Type</th></tr>
+    <tr><td>List the files in this folder</td><td><code>dir</code></td></tr>
+    <tr><td>Go into a folder (press <kbd>Tab</kbd> to complete the name)</td><td><code>cd PartB</code> or <code>cd "Inventory Low Stock Tracker"</code></td></tr>
+    <tr><td>Go up one folder</td><td><code>cd ..</code></td></tr>
+    <tr><td>Run the practice tests (PowerShell)</td><td><code>.\test.cmd</code></td></tr>
+    <tr><td>Run a JavaScript file with Node</td><td><code>node main.js</code></td></tr>
+    <tr><td>Run the start script in package.json</td><td><code>npm start</code></td></tr>
+    <tr><td>Stop a running program (a server keeps running until you do)</td><td><kbd>Ctrl</kbd> + <kbd>C</kbd></td></tr>
+    <tr><td>Bring back the last command</td><td><kbd>↑</kbd></td></tr>
+    <tr><td>Clear the screen</td><td><code>cls</code></td></tr>
+    <tr><td>Open a second terminal (to run something while a server runs)</td><td>the <b>+</b> at the top right of the terminal panel</td></tr>
+  </table></div>
+
+  <div class="trap">
+    <p class="trap-title">Two Windows errors you will probably see</p>
+    <p><b>npm.ps1 cannot be loaded because running scripts is disabled on this system.</b> Type <code>npm.cmd</code> instead of <code>npm</code> (for example <code>npm.cmd start</code>). Or fix it for good by running this once and answering <code>Y</code>:</p>
+<div class="code"><div class="code-head"><span class="code-name">PowerShell (once)</span><button class="copy" type="button">Copy</button></div><pre><code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code></pre></div>
+    <p><b>"Windows protected your PC"</b> the first time a tester runs: click <b>More info → Run anyway</b>. If Windows Firewall asks about <code>node</code> or <code>mongod</code>, click <b>Allow</b>.</p>
+  </div>
+</section>
+
+<!-- ===================================================== PRACTICE KITS -->
+<section id="kits">
+  <h2>The practice kits: how to use them</h2>
+  <p class="sub">They copy the QuizBeacon exam format. The video says the exam gives you the same kind of files.</p>
+
+  <h3>What's in a kit</h3>
+  <div class="table-wrap"><table>
+    <tr><th>File</th><th>What it is</th><th>Do you edit it?</th></tr>
+    <tr><td><code>Brief.pdf</code></td><td>The question: the rules, the <b>names your work must use</b>, and worked examples</td><td>No. Read all of it.</td></tr>
+    <tr><td><code>index.html</code> (Day Number)</td><td>The page with the boxes and button, already done</td><td>No</td></tr>
+    <tr><td><code>script.js</code> (Day Number)</td><td>Your answer goes here. It starts with only comments.</td><td><b>Yes</b></td></tr>
+    <tr><td><code>server.js</code> (Inventory)</td><td>Starter: the <code>require</code> lines, port and middleware are done; <code>TODO</code> lines mark what you add</td><td><b>Yes</b></td></tr>
+    <tr><td><code>public/index.html</code> (Inventory)</td><td>The page. You add the form.</td><td><b>Yes</b></td></tr>
+    <tr><td><code>package.json</code></td><td>Says the app needs <code>express</code> and <code>mongodb</code></td><td>No</td></tr>
+    <tr><td><code>setup.sh</code>, <code>start.sh</code></td><td>How the lab prepares and starts your work (<code>start.sh</code> runs <code>node server.js</code>)</td><td>No</td></tr>
+    <tr><td><code>test.cmd</code>, <code>essentials_please_ignore</code></td><td>The tester. The Inventory one also contains its own MongoDB.</td><td>Never</td></tr>
+  </table></div>
+
+  <h3>Running the tests</h3>
+  <ol>
+    <li>Open the kit folder in VS Code and open the terminal (Setup, step 5).</li>
+    <li>Type <code>.\test.cmd</code> and press <kbd>Enter</kbd>. In a Command Prompt terminal, just <code>test</code>.</li>
+    <li>The first time in the Inventory kit, it installs Express and MongoDB with npm (you need internet once). After that it starts its own MongoDB and your app, and runs the checks.</li>
+  </ol>
+  <p>When everything is right you see this (real output from the answers on this page):</p>
+<div class="code term"><div class="code-head"><span class="code-name">Day Number kit: all passing</span></div><pre><code>Day Number to Day Name (Closures) - practice tests
+
+  <b class="pass">PASS</b>  Whole numbers inside the range
+  <b class="pass">PASS</b>  1 and 7
+  <b class="pass">PASS</b>  Numbers below 1
+  <b class="pass">PASS</b>  Numbers above 7
+  <b class="pass">PASS</b>  Decimals inside the range
+  <b class="pass">PASS</b>  createDayConverter() returns the converter
+
+  Running the hidden cases...
+
+  Visible cases: 6 of 6 passed
+  Hidden cases:  2 of 2 passed
+
+  Every case passes. Well done!</code></pre></div>
+<div class="code term"><div class="code-head"><span class="code-name">Inventory kit: all passing</span></div><pre><code>Inventory Low Stock Tracker - practice tests
+
+Starting MongoDB...
+Starting your app with: node server.js
+
+  <b class="pass">PASS</b>  The page at / has the form
+  <b class="pass">PASS</b>  POST /items stores what the form sends
+  <b class="pass">PASS</b>  GET /items lists every item
+  <b class="pass">PASS</b>  GET /items/low-stock picks the right items
+  <b class="pass">PASS</b>  DELETE removes that item only
+
+  Running the hidden cases...
+
+  Visible cases: 5 of 5 passed
+  Hidden cases:  2 of 2 passed
+
+  Every case passes. Well done!</code></pre></div>
+  <p>And this is a FAIL. I removed the "greater than 7" check on purpose:</p>
+<div class="code term"><div class="code-head"><span class="code-name">A failing case</span></div><pre><code><b class="pass">PASS</b>  Numbers below 1
+<b class="fail">FAIL</b>  Numbers above 7
+      Typing 8 and clicking Convert shows Bad Number
+        but dayName shows "undefined"
+<b class="pass">PASS</b>  Decimals inside the range</code></pre></div>
+  <p><b>How to read it:</b> the first line says what the test did and what it expected (type 8, expect <code>Bad Number</code>); the <i>but</i> line says what your code produced (<code>undefined</code>, because <code>days[7]</code> doesn't exist). Fix that one thing, save with <kbd>Ctrl</kbd> + <kbd>S</kbd>, and run the tests again.</p>
+  <p><b>Hidden cases</b> only show a count. They check edge cases the Brief's rules mention: a decimal above the range like <code>7.5</code>, an item with exactly 10 in stock, an empty box. If visible cases pass but hidden ones fail, re-read the Brief's rules one by one.</p>
+
+  <h3><code>.\test.cmd start</code>: try your work by hand</h3>
+  <ul>
+    <li><b>Day Number kit:</b> opens <code>index.html</code> in your browser so you can type and click.</li>
+    <li><b>Inventory kit:</b> starts MongoDB and your app, then prints <code>Your app: http://localhost:3000</code>. Open that address in Chrome to use your form. <kbd>Ctrl</kbd> + <kbd>C</kbd> stops both. Your data is kept between runs.</li>
+  </ul>
+
+  <h3 id="trick">The kit trick: run any Part B app without installing MongoDB</h3>
+  <p>The Inventory kit carries its own MongoDB. Borrow it:</p>
+  <ol>
+    <li>From the Inventory kit folder, copy <b>two things</b>: the file <code>test.cmd</code> and the folder <code>essentials_please_ignore</code>.</li>
+    <li>Paste them into a Part B folder, for example <code>PartB\Q1_complaints</code>.</li>
+    <li>Open that Part B folder in VS Code, open the terminal and run <code>.\test.cmd start</code>. The first time it installs the packages. Then it starts MongoDB and your <code>server.js</code>. The heading still says "Inventory Low Stock Tracker": ignore that, it's the kit's name.</li>
+    <li>Open <a href="http://localhost:3000" target="_blank" rel="noopener">http://localhost:3000</a> in Chrome and use the form.</li>
+    <li>Open a <b>second</b> terminal (the <b>+</b> button) and run <code>node check.js</code>. That's my self-checker for that question.</li>
+  </ol>
+<div class="code term"><div class="code-head"><span class="code-name">What it looks like (Part B Q4)</span></div><pre><code>Installing express, mongodb with npm (only the first time)...
+
+Inventory Low Stock Tracker
+  Your app:     http://localhost:3000   (started with: node server.js)
+  MONGODB_URI:  mongodb://127.0.0.1:34777/inventory   (kept between runs)
+  HOSTABLE_PORT_1=3000
+  Press Ctrl+C to stop both.
+
+Server listening on port 3000</code></pre></div>
+<div class="code term"><div class="code-head"><span class="code-name">Second terminal: node check.js</span></div><pre><code>Q4 Hospital Beds - self check against http://localhost:3000
+
+  <b class="pass">PASS</b>  Page at / has a form posting to /hospitals
+  <b class="pass">PASS</b>  POST /hospitals stores hospitals
+  <b class="pass">PASS</b>  Total_Beds and Occupied_Beds are stored as numbers
+  <b class="pass">PASS</b>  GET /hospitals/low-beds lists hospitals with fewer than 10 free beds
+  <b class="pass">PASS</b>  ...and leaves out hospitals with 10 or more free beds
+  <b class="pass">PASS</b>  POST /admit adds 1 to Occupied_Beds
+  <b class="pass">PASS</b>  Admitting to a full hospital is refused (400)
+
+  7 passed, 0 failed  -- everything works!</code></pre></div>
+  <div class="trap">
+    <p class="trap-title">Don't run plain <code>.\test.cmd</code> in a Part B folder</p>
+    <p>Without <code>start</code> it runs the <i>Inventory</i> tests, which don't apply to your app. In Part B folders, use only <code>.\test.cmd start</code> and then <code>node check.js</code>.</p>
+  </div>
+
+  <h3>How to practise with a kit</h3>
+  <ol>
+    <li><b>Read</b> <code>Brief.pdf</code>. Write the "Names your work must use" on paper.</li>
+    <li><b>Type</b> the answer yourself, using this guide. Don't paste it.</li>
+    <li><b>Test</b> with <code>.\test.cmd</code>. Fix one FAIL at a time.</li>
+    <li><b>Wipe and redo.</b> When everything passes, delete your code and write it again from memory. Then once more, faster.</li>
+    <li><b>Break it on purpose.</b> Remove <code>Math.trunc</code>, or change <code>$lt: 10</code> to <code>$lte: 10</code>, and see which test catches it. Now you know what each test checks.</li>
+  </ol>
+  <p>To start a kit fresh, extract its zip again into a new folder.</p>
+
+  <h3>Which program-list questions each kit trains</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Kit</th><th>Trains</th><th>Why</th></tr>
+    <tr><td>Day Number to Day Name (Closures)</td><td><a href="#a2">Q2</a> (the same question with months), <a href="#a10">Q10</a>, <a href="#a3">Q3</a>, <a href="#a9">Q9</a></td><td>A function that keeps a list private and returns another function; checking input; wiring a button</td></tr>
+    <tr><td>Inventory Low Stock Tracker</td><td>Part B <a href="#b1">Q1</a>, <a href="#b2">Q2</a>, <a href="#b3">Q3</a>, <a href="#b4">Q4</a></td><td>The same skeleton: form → POST → MongoDB, a filtered GET list, update or delete by ID</td></tr>
+  </table></div>
+  <p>The answers for both kits, explained, are in <a href="#drills">Drills</a>. Try the kit yourself first.</p>
+</section>
+
+
+<!-- ===================================================== BASICS -->
+<section id="basics">
+  <h2>Coding from zero</h2>
+  <p class="sub">Everything you need for this lab and nothing more. Type each example in the browser console.</p>
+
+  <h3>What you're actually doing</h3>
+  <ul>
+    <li>A <b>program</b> is a text file of instructions. The computer follows them top to bottom.</li>
+    <li><b>HTML</b> (<code>.html</code> files) describes what's on a web page: headings, boxes, buttons.</li>
+    <li><b>JavaScript</b> (<code>.js</code> files, or inside <code>&lt;script&gt;</code> tags) makes the page do things.</li>
+    <li>The <b>browser</b> (Chrome) runs the JavaScript in web pages. <b>Node.js</b> runs JavaScript in the terminal, which is how you write servers (Part B).</li>
+  </ul>
+
+  <h3>Try JavaScript right now</h3>
+  <p>Open Chrome, press <kbd>F12</kbd>, click the <b>Console</b> tab. Type <code>2 + 3</code> and press <kbd>Enter</kbd>: it answers <code>5</code>. Type <code>"Hello " + "Ravi"</code>: it answers <code>'Hello Ravi'</code>. You can type every example below there. (If Chrome warns you about pasting, type <code>allow pasting</code> first. Better: type it yourself.)</p>
+
+  <h3>HTML in two minutes</h3>
+<div class="code"><div class="code-head"><span class="code-name">a tiny page</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;My page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello&lt;/h1&gt;
+  &lt;input type="text" id="age"&gt;
+  &lt;button type="button" id="goBtn"&gt;Go&lt;/button&gt;
+  &lt;div id="output"&gt;&lt;/div&gt;
+
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+  <ul>
+    <li><b>Tags</b> come in pairs: <code>&lt;h1&gt;</code> opens, <code>&lt;/h1&gt;</code> closes. A few stand alone: <code>&lt;input&gt;</code>, <code>&lt;br&gt;</code> (line break).</li>
+    <li><b>Attributes</b> add details inside a tag: <code>type="text"</code>, <code>id="age"</code>.</li>
+    <li><code>id</code> is how <b>JavaScript</b> finds an element (Part A). <code>name</code> is how a <b>server</b> receives a form field (Part B). Both must be spelled exactly.</li>
+    <li><code>&lt;script src="script.js"&gt;</code> loads your JavaScript file. It goes at the <b>end</b> of <code>&lt;body&gt;</code>, so the boxes already exist when the script runs.</li>
+    <li><code>&lt;input&gt;</code> is a box you type in. <code>&lt;div&gt;</code> is an empty area you can write text into. <code>readonly</code> on an input means the user can't type in it (used for answer boxes).</li>
+  </ul>
+
+  <h3>JavaScript, one idea at a time</h3>
+
+  <h4>Variables: named boxes</h4>
+<div class="code"><div class="code-head"><span class="code-name">console</span><button class="copy" type="button">Copy</button></div><pre><code>let age = 20;          <span class="c">// make a box called age, put 20 in it</span>
+age = 21;              <span class="c">// change what's in it</span>
+const pi = 3.14;       <span class="c">// const: can never be changed</span>
+var old = "fine";      <span class="c">// var: the old way. Works, you'll see it in slides.</span></code></pre></div>
+  <p>Lines starting with <code>//</code> are <b>comments</b>: notes for humans, ignored by the computer. <code>;</code> ends a statement.</p>
+
+  <h4>Text (strings) and numbers are different</h4>
+<div class="code"><div class="code-head"><span class="code-name">console</span><button class="copy" type="button">Copy</button></div><pre><code>"5" + 1            <span class="c">// "51"   text + anything = joined text!</span>
+5 + 1              <span class="c">// 6</span>
+Number("5") + 1    <span class="c">// 6      Number() turns text into a number</span>
+Number("4.7")      <span class="c">// 4.7</span>
+Number("abc")      <span class="c">// NaN    "Not a Number"</span>
+Number("")         <span class="c">// 0      careful: an empty box becomes 0</span>
+isNaN(Number("abc"))   <span class="c">// true</span>
+"Total: " + 85     <span class="c">// "Total: 85"</span></code></pre></div>
+  <p>Everything you read from a page box, a <code>prompt</code>, or a form is <b>text</b>. This is the number one source of wrong answers.</p>
+
+  <h4>Functions: a reusable recipe</h4>
+<div class="code"><div class="code-head"><span class="code-name">console</span><button class="copy" type="button">Copy</button></div><pre><code>function add(a, b) {     <span class="c">// a and b are the inputs (parameters)</span>
+  return a + b;          <span class="c">// return sends the answer back</span>
+}
+add(2, 3);               <span class="c">// 5      calling the function</span>
+add(10, 20);             <span class="c">// 30</span></code></pre></div>
+  <p>A function that doesn't <code>return</code> anything gives back <code>undefined</code>. If you ever see <code>undefined</code> on screen, a <code>return</code> is missing or you read something that doesn't exist.</p>
+
+  <h4>Decisions: if / else</h4>
+<div class="code"><div class="code-head"><span class="code-name">console</span><button class="copy" type="button">Copy</button></div><pre><code>let marks = 55;
+if (marks &gt;= 40) {
+  console.log("Pass");
+} else {
+  console.log("Fail");
+}</code></pre></div>
+  <div class="table-wrap"><table>
+    <tr><th>Symbol</th><th>Means</th><th>Symbol</th><th>Means</th></tr>
+    <tr><td><code>===</code></td><td>is equal to (use three =)</td><td><code>!==</code></td><td>is not equal to</td></tr>
+    <tr><td><code>&lt;</code> <code>&gt;</code></td><td>less than, greater than</td><td><code>&lt;=</code> <code>&gt;=</code></td><td>less or equal, greater or equal</td></tr>
+    <tr><td><code>&amp;&amp;</code></td><td>and (both must be true)</td><td><code>||</code></td><td>or (at least one true)</td></tr>
+    <tr><td><code>!</code></td><td>not (flips true and false)</td><td><code>%</code></td><td>remainder: <code>7 % 2</code> is <code>1</code></td></tr>
+  </table></div>
+  <p>A single <code>=</code> <b>puts</b> a value in a box. <code>===</code> <b>compares</b>. Mixing them up is a classic mistake.</p>
+
+  <h4>Loops: repeat</h4>
+<div class="code"><div class="code-head"><span class="code-name">console</span><button class="copy" type="button">Copy</button></div><pre><code>for (let i = 0; i &lt; 3; i++) {   <span class="c">// start at 0; keep going while i &lt; 3; add 1 each time</span>
+  console.log(i);               <span class="c">// prints 0, then 1, then 2</span>
+}</code></pre></div>
+
+  <h4>Arrays: numbered lists (counting starts at 0)</h4>
+<div class="code"><div class="code-head"><span class="code-name">console</span><button class="copy" type="button">Copy</button></div><pre><code>let days = ["Monday", "Tuesday", "Wednesday"];
+days[0]          <span class="c">// "Monday"     the first item is number 0!</span>
+days[2]          <span class="c">// "Wednesday"</span>
+days[3]          <span class="c">// undefined    nothing there</span>
+days.length      <span class="c">// 3</span>
+days.push("Thursday");   <span class="c">// add at the end</span>
+days.pop();              <span class="c">// remove from the end (and give it back)</span>
+days.shift();            <span class="c">// remove from the front (and give it back)</span>
+days.join(", ")          <span class="c">// "Tuesday, Wednesday"  all items as one text</span></code></pre></div>
+  <p>Because counting starts at 0, "day 1" is <code>days[0]</code>, so you always write <code>days[num - 1]</code>.</p>
+
+  <h4>Objects: labelled boxes</h4>
+<div class="code"><div class="code-head"><span class="code-name">console</span><button class="copy" type="button">Copy</button></div><pre><code>let student = { usn: "1MS23CS001", marks: 85 };
+student.usn        <span class="c">// "1MS23CS001"</span>
+student.marks      <span class="c">// 85</span>
+student.grade      <span class="c">// undefined    no such label</span></code></pre></div>
+  <p>Part B records are objects like this. MongoDB stores them as they are.</p>
+
+  <h4>Handy text and number tools</h4>
+  <div class="table-wrap"><table>
+    <tr><th>Write</th><th>Get</th><th>Used in</th></tr>
+    <tr><td><code>"Hello".length</code></td><td><code>5</code></td><td>Q1, Q5</td></tr>
+    <tr><td><code>"Hello"[0]</code></td><td><code>"H"</code></td><td>Q1, Q5</td></tr>
+    <tr><td><code>"ABC".toLowerCase()</code></td><td><code>"abc"</code></td><td>Q1, Q5</td></tr>
+    <tr><td><code>"  hi  ".trim()</code></td><td><code>"hi"</code> (spaces at both ends removed)</td><td>Q2</td></tr>
+    <tr><td><code>"abc".includes("b")</code></td><td><code>true</code></td><td>Q1</td></tr>
+    <tr><td><code>"not that bad".indexOf("bad")</code></td><td><code>9</code> (position; <code>-1</code> if missing)</td><td>Q6</td></tr>
+    <tr><td><code>"abcdef".slice(1, 3)</code></td><td><code>"bc"</code> (from position 1 up to, not including, 3)</td><td>Q6</td></tr>
+    <tr><td><code>Math.trunc(4.7)</code></td><td><code>4</code> (cuts off the decimal part)</td><td>Q2</td></tr>
+    <tr><td><code>String(5)</code></td><td><code>"5"</code></td><td>Q2</td></tr>
+  </table></div>
+
+  <h4>Showing output</h4>
+  <div class="table-wrap"><table>
+    <tr><th>Write</th><th>Where it appears</th></tr>
+    <tr><td><code>console.log("hi")</code></td><td>The console (<kbd>F12</kbd> → Console), or the terminal when running with Node</td></tr>
+    <tr><td><code>document.write("hi&lt;br&gt;")</code></td><td>Written straight onto the page. <code>&lt;br&gt;</code> makes a new line.</td></tr>
+    <tr><td><code>alert("hi")</code></td><td>A pop-up box with an OK button</td></tr>
+    <tr><td><code>prompt("Your age?")</code></td><td>A pop-up that asks a question and gives back what was typed, as text</td></tr>
+  </table></div>
+
+  <h4>Talking to the page (the DOM)</h4>
+<div class="code"><div class="code-head"><span class="code-name">script.js</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">// read what the user typed in &lt;input id="age"&gt;</span>
+let typed = document.getElementById("age").value;
+
+<span class="c">// write into an input box (like the answer box)</span>
+document.getElementById("result").value = "Hello";
+
+<span class="c">// write into a &lt;div id="output"&gt;  (innerHTML understands &lt;br&gt;)</span>
+document.getElementById("output").innerHTML = "Line 1&lt;br&gt;Line 2";
+
+<span class="c">// run some code every time &lt;button id="goBtn"&gt; is clicked</span>
+document.getElementById("goBtn").onclick = function () {
+  console.log("clicked!");
+};</code></pre></div>
+  <p><code>.value</code> is for <code>&lt;input&gt;</code> boxes. <code>.innerHTML</code> is for <code>&lt;div&gt;</code> and other containers. IDs are case-sensitive: <code>convertbtn</code> will not find <code>convertBtn</code>.</p>
+
+  <h4>Anonymous functions</h4>
+  <p>A function with no name, usually stored in a variable or handed straight to something. The <code>onclick</code> above is one.</p>
+<div class="code"><div class="code-head"><span class="code-name">console</span><button class="copy" type="button">Copy</button></div><pre><code>let sum = function (a, b) {   <span class="c">// no name after the word function</span>
+  return a + b;
+};
+sum(2, 3);                     <span class="c">// 5, called through the variable</span>
+
+let double = (n) =&gt; n * 2;     <span class="c">// arrow function: a shorter anonymous function</span>
+double(4);                     <span class="c">// 8</span></code></pre></div>
+
+  <h3>Closures: the big idea of Part A</h3>
+  <div class="panel">
+    <p><b>A function created inside another function remembers the outer function's variables, even after the outer function has finished.</b> Nobody else can reach those variables, so they're <b>private</b>.</p>
+  </div>
+<div class="code"><div class="code-head"><span class="code-name">console: type this in</span><button class="copy" type="button">Copy</button></div><pre><code>function makeCounter() {
+  let count = 0;              <span class="c">// private: lives inside makeCounter</span>
+
+  return function () {        <span class="c">// the inner function...</span>
+    count = count + 1;        <span class="c">// ...can still see and change count</span>
+    return count;
+  };
+}
+
+let next = makeCounter();     <span class="c">// makeCounter runs ONCE and hands back the inner function</span>
+next();   <span class="c">// 1</span>
+next();   <span class="c">// 2</span>
+next();   <span class="c">// 3   it remembers! count was not reset</span>
+count;    <span class="c">// ReferenceError: count is not defined  (private)</span>
+
+let other = makeCounter();    <span class="c">// a NEW counter with its own count</span>
+other();  <span class="c">// 1</span></code></pre></div>
+  <ul>
+    <li><b>Lexical scoping:</b> a function can see the variables of the place where it was <i>written</i>. The inner function is written inside <code>makeCounter</code>, so it sees <code>count</code>.</li>
+    <li><b>Closure:</b> the inner function plus the outer variables it remembers. Think of it as the inner function carrying a backpack that holds <code>count</code>.</li>
+    <li>Why use it? To keep data private and safe (a balance, a counter, a list of month names) while still letting chosen functions use it.</li>
+  </ul>
+  <p>Your teacher's slides often write the same thing as an <b>IIFE</b> (a function that runs immediately). Don't be thrown by it:</p>
+<div class="code"><div class="code-head"><span class="code-name">teacher's style: same idea</span><button class="copy" type="button">Copy</button></div><pre><code>var add = (function () {
+  var counter = 0;
+  return function () {
+    return counter += 1;
+  };
+})();          <span class="c">// the () at the end runs the outer function right away</span>
+
+add();   <span class="c">// 1</span>
+add();   <span class="c">// 2</span></code></pre></div>
+  <p>Every closures question in this lab has the same shape: <b>outer function with a private variable → inner function that uses it → outer function returns the inner function → you call the returned function</b>.</p>
+</section>
+
+
+<!-- ===================================================== PART A -->
+<section id="parta">
+  <h2>Part A: all ten programs</h2>
+  <p class="sub">Each one: the question, what it means in plain words, the code, a line-by-line explanation, how to run it, and the usual mistakes.</p>
+
+  <div class="panel">
+    <p class="label">How to run Part A on Windows</p>
+    <ul>
+      <li><b>.html files</b> (Q1, Q2, Q3, Q4, Q6, Q8, Q9, Q10): double-click the file and it opens in your browser. To see <code>console.log</code> output press <kbd>F12</kbd> → Console. After you change the code: save (<kbd>Ctrl</kbd> + <kbd>S</kbd>) and refresh the page (<kbd>F5</kbd>).</li>
+      <li><b>Node programs</b> (Q5, Q7): open the folder in VS Code, open the terminal, then run <code>npm start</code> (Q5) or <code>node main.js</code> (Q7).</li>
+      <li>When the question has <code>index.html</code> + <code>script.js</code>, both files must be in the same folder.</li>
+    </ul>
+  </div>
+
+  <!-- ---------------- Q10 first: the teachers' hint -->
+  <article class="q" id="a10">
+    <h3>Q10 · Ticket booking counter (lexical scoping + closures)</h3>
+    <p><b>Start here.</b> The teachers named this one.</p>
+    <div class="ask"><b>Question:</b> Create a Ticket Booking Counter system using Lexical Scoping and Closures. A. Create a function <code>ticketCounter()</code> that initializes a variable <code>tickets = 0</code>. B. Inside it, define another function <code>bookTicket()</code> that increments tickets by 1 each time it is called and displays "Ticket booked. Total tickets: X". C. Return the inner function from the outer function to form a closure. D. Call the returned function three times and display the output.</div>
+    <p><span class="label">In plain words:</span> make a counter whose number is private. Each call adds one ticket and prints the total. Calling it three times prints 1, 2, 3.</p>
+    <p><span class="label">The idea:</span> this is the <code>makeCounter</code> example from <a href="#basics">Coding basics</a> with different names. <code>tickets</code> lives inside <code>ticketCounter</code>. <code>bookTicket</code> is written inside it, so it can see <code>tickets</code> (lexical scoping), and it keeps seeing it after <code>ticketCounter</code> has returned (closure).</p>
+<div class="code"><div class="code-head"><span class="code-name">Q10_ticket_counter/index.html</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Q10 - Ticket Booking Counter (Closures)&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Ticket Booking Counter&lt;/h1&gt;
+  &lt;button type="button" id="bookBtn"&gt;Book Ticket&lt;/button&gt;
+  &lt;div id="output"&gt;&lt;/div&gt;
+
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<div class="code"><div class="code-head"><span class="code-name">Q10_ticket_counter/script.js</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">// Q10: Ticket Booking Counter using LEXICAL SCOPING and a CLOSURE.</span>
+
+<span class="c">// A. outer function that creates the variable tickets = 0</span>
+function ticketCounter() {
+  let tickets = 0;                      <span class="c">// private: only bookTicket can touch it</span>
+
+  <span class="c">// B. inner function: +1 each call and display the message</span>
+  function bookTicket() {
+    tickets = tickets + 1;
+    let message = "Ticket booked. Total tickets: " + tickets;
+
+    document.getElementById("output").innerHTML += message + "&lt;br&gt;";  <span class="c">// show on page</span>
+    console.log(message);                                              <span class="c">// show in console</span>
+    return message;
+  }
+
+  <span class="c">// C. return the inner function -&gt; this forms the closure</span>
+  return bookTicket;
+}
+
+<span class="c">// D. call the returned function three times</span>
+let book = ticketCounter();
+book();   <span class="c">// Ticket booked. Total tickets: 1</span>
+book();   <span class="c">// Ticket booked. Total tickets: 2</span>
+book();   <span class="c">// Ticket booked. Total tickets: 3</span>
+
+<span class="c">// extra: every click on the button books one more ticket (4, 5, 6 ...)</span>
+document.getElementById("bookBtn").onclick = function () {
+  book();
+};</code></pre></div>
+    <details>
+      <summary>Line by line</summary>
+      <ul>
+        <li><code>function ticketCounter() {</code>: the outer function (part A).</li>
+        <li><code>let tickets = 0;</code>: the private counter. Nothing outside <code>ticketCounter</code> can see it.</li>
+        <li><code>function bookTicket() {</code>: the inner function (part B), written inside the outer one.</li>
+        <li><code>tickets = tickets + 1;</code>: add one. You could also write <code>tickets++</code>.</li>
+        <li><code>let message = "Ticket booked. Total tickets: " + tickets;</code>: builds the exact sentence from the question.</li>
+        <li><code>...innerHTML += message + "&lt;br&gt;";</code>: <code>+=</code> <b>adds</b> to what's already in the div, so the three lines stack up instead of replacing each other.</li>
+        <li><code>console.log(message);</code>: the same line in the console.</li>
+        <li><code>return bookTicket;</code>: return the function <b>itself</b>, with no brackets (part C).</li>
+        <li><code>let book = ticketCounter();</code>: run the outer function once. <code>book</code> is now <code>bookTicket</code>, still holding its <code>tickets</code>.</li>
+        <li><code>book(); book(); book();</code>: three calls (part D) print 1, 2, 3.</li>
+        <li>The <code>onclick</code> part is extra: each click books another ticket (4, 5, 6…), which shows the closure still remembers.</li>
+      </ul>
+    </details>
+    <p><span class="label">Run it:</span> double-click <code>index.html</code>. <span class="label">You should see:</span></p>
+<div class="code term"><div class="code-head"><span class="code-name">page and console</span></div><pre><code>Ticket booked. Total tickets: 1
+Ticket booked. Total tickets: 2
+Ticket booked. Total tickets: 3</code></pre></div>
+    <p>Writing it on paper, or the question wants a single file? This short version is enough:</p>
+<div class="code"><div class="code-head"><span class="code-name">q10_short.html</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+&lt;script&gt;
+  function ticketCounter() {
+    let tickets = 0;
+    function bookTicket() {
+      tickets++;
+      document.write("Ticket booked. Total tickets: " + tickets + "&lt;br&gt;");
+    }
+    return bookTicket;
+  }
+  let book = ticketCounter();
+  book();
+  book();
+  book();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+    <div class="trap">
+      <p class="trap-title">Mistakes that print 1, 1, 1</p>
+      <ul>
+        <li>Calling <code>ticketCounter()()</code> three times. Each call to <code>ticketCounter</code> makes a <b>new</b> counter starting at 0. Call it once, keep the result in a variable, call that.</li>
+        <li>Putting <code>let tickets = 0;</code> inside <code>bookTicket</code>. Then it resets on every call.</li>
+        <li><code>return bookTicket();</code> with brackets returns the <i>result</i> of one call, not the function.</li>
+      </ul>
+    </div>
+    <p><span class="label">If the exam asks something "similar":</span> a counter with a limit, a bank balance, a like counter, a converter that keeps a list. All the same shape. Practise <a href="#drills">Drill A1 and A2</a> and the Day Number kit.</p>
+  </article>
+
+  <!-- ---------------- Q2 -->
+  <article class="q" id="a2">
+    <h3>Q2 · Month number to month name (closures)</h3>
+    <div class="ask"><b>Question:</b> Write a JavaScript program to convert month number to month name using closures. a. If the user enters a number less than 1 or greater than 12, or a non-number, have the function write "Bad Number" in the monthName field. b. If the user enters a decimal between 1 and 12 (inclusive), strip the decimal portion of the number.</div>
+    <p><span class="label">In plain words:</span> a page with a box to type a number, a Convert button, and a <code>monthName</code> box. Type 4, click, see <code>April</code>. Type 13 or <code>abc</code>, see <code>Bad Number</code>. Type 4.7, see <code>April</code>.</p>
+    <p><span class="label">The idea:</span> <code>createMonthConverter()</code> keeps the twelve names private and returns the function that converts. The button calls that function. This is the <b>same question as the Day Number practice kit</b>, with 12 months instead of 7 days.</p>
+<div class="code"><div class="code-head"><span class="code-name">Q02_month_closure/index.html</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Q2 - Month Number to Month Name (Closures)&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Month Number to Month Name&lt;/h1&gt;
+
+  &lt;label for="monthNumber"&gt;Month Number:&lt;/label&gt;
+  &lt;input type="text" id="monthNumber"&gt;
+  &lt;button type="button" id="convertBtn"&gt;Convert&lt;/button&gt;
+  &lt;br&gt;&lt;br&gt;
+
+  &lt;label for="monthName"&gt;Month Name:&lt;/label&gt;
+  &lt;input type="text" id="monthName" readonly&gt;
+
+  <span class="c">&lt;!-- the script is loaded at the END of body, so the boxes above already exist --&gt;</span>
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<div class="code"><div class="code-head"><span class="code-name">Q02_month_closure/script.js</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">// Q2: Convert month number to month name USING A CLOSURE.</span>
+<span class="c">// The outer function keeps the list of months PRIVATE.</span>
+<span class="c">// It returns an inner function that does the converting.</span>
+
+function createMonthConverter() {
+  let months = ["January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"];
+
+  return function (typed) {
+    let text = String(typed).trim();          <span class="c">// what the user typed, spaces removed</span>
+
+    if (text === "") {
+      return "Bad Number";                    <span class="c">// empty box</span>
+    }
+
+    let num = Number(text);                   <span class="c">// "5" -&gt; 5 , "abc" -&gt; NaN</span>
+
+    if (isNaN(num) || num &lt; 1 || num &gt; 12) {
+      return "Bad Number";                    <span class="c">// not a number OR outside 1..12</span>
+    }
+
+    num = Math.trunc(num);                    <span class="c">// 4.7 -&gt; 4  (strip the decimal part)</span>
+    return months[num - 1];                   <span class="c">// arrays start at 0: month 1 is months[0]</span>
+  };
+}
+
+let convert = createMonthConverter();         <span class="c">// convert = the inner function (the closure)</span>
+
+document.getElementById("convertBtn").onclick = function () {
+  let typed = document.getElementById("monthNumber").value;      <span class="c">// read the input box</span>
+  document.getElementById("monthName").value = convert(typed);   <span class="c">// write the answer box</span>
+};</code></pre></div>
+    <details>
+      <summary>Line by line</summary>
+      <ul>
+        <li><code>let months = [...]</code>: the private list, inside the outer function.</li>
+        <li><code>return function (typed) {</code>: the converter. It takes whatever was typed.</li>
+        <li><code>String(typed).trim()</code>: make sure it's text and cut spaces off both ends, so <code>" 5 "</code> works.</li>
+        <li><code>if (text === "") return "Bad Number";</code>: empty box.</li>
+        <li><code>let num = Number(text);</code>: text to number. <code>"abc"</code> becomes <code>NaN</code>.</li>
+        <li><code>if (isNaN(num) || num &lt; 1 || num &gt; 12)</code>: not a number, or out of range. This check runs on the number <b>as typed</b>, so <code>12.5</code> is greater than 12 and gives Bad Number, and <code>0.5</code> is less than 1 and gives Bad Number.</li>
+        <li><code>num = Math.trunc(num);</code>: only now cut the decimal: <code>4.7</code> becomes <code>4</code>.</li>
+        <li><code>return months[num - 1];</code>: month 1 is at position 0.</li>
+        <li><code>let convert = createMonthConverter();</code>: run the outer function once; <code>convert</code> is the inner function.</li>
+        <li>The <code>onclick</code> reads <code>#monthNumber</code>, converts, and writes into <code>#monthName</code>.</li>
+      </ul>
+    </details>
+    <div class="table-wrap"><table>
+      <tr><th>Type</th><th>Shows</th><th>Type</th><th>Shows</th></tr>
+      <tr><td><code>1</code></td><td>January</td><td><code>0</code></td><td>Bad Number</td></tr>
+      <tr><td><code>12</code></td><td>December</td><td><code>13</code></td><td>Bad Number</td></tr>
+      <tr><td><code>4.7</code></td><td>April</td><td><code>12.5</code></td><td>Bad Number</td></tr>
+      <tr><td><code> 5 </code> (spaces)</td><td>May</td><td><code>abc</code></td><td>Bad Number</td></tr>
+      <tr><td><code>1.0</code></td><td>January</td><td>(empty)</td><td>Bad Number</td></tr>
+    </table></div>
+    <div class="trap">
+      <p class="trap-title">Mistakes</p>
+      <ul>
+        <li><code>months[num]</code> instead of <code>months[num - 1]</code>: 1 shows February and 12 shows <code>undefined</code>.</li>
+        <li><code>parseInt</code> instead of <code>Number</code>: <code>parseInt("4abc")</code> is 4, but <code>"4abc"</code> should be Bad Number. <code>Number("4abc")</code> is <code>NaN</code>, which is right.</li>
+        <li>Cutting the decimal <b>before</b> the range check: then <code>12.5</code> becomes 12 and shows December, which is wrong.</li>
+        <li>Wrong IDs. Use exactly the ones in the given page.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ---------------- Q3 -->
+  <article class="q" id="a3">
+    <h3>Q3 · Student marks with private CIE and SEE (closures)</h3>
+    <div class="ask"><b>Question:</b> Write a JavaScript program using closures to manage student academic data. Accept USN, Subject Code, Subject Name, CIE Marks, and SEE Marks. Use closures to keep CIE and SEE marks private. Write a method to compute and return the total marks. Display student details with total.</div>
+    <p><span class="label">In plain words:</span> a page with five boxes and a button. Click it and show the USN, subject and total (CIE + SEE). Nobody should be able to read CIE or SEE directly.</p>
+    <p><span class="label">The idea:</span> <code>createStudent(...)</code> returns an <b>object</b> with two methods, <code>getTotal</code> and <code>display</code>. CIE and SEE are only parameters of <code>createStudent</code>, so they don't exist on the object: <code>student.cie</code> is <code>undefined</code>. Only the methods can use them, through the closure.</p>
+<div class="code"><div class="code-head"><span class="code-name">Q03_student_closure/index.html</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Q3 - Student Marks (Closures)&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Student Academic Data&lt;/h1&gt;
+
+  USN:          &lt;input type="text" id="usn"&gt;&lt;br&gt;&lt;br&gt;
+  Subject Code: &lt;input type="text" id="subCode"&gt;&lt;br&gt;&lt;br&gt;
+  Subject Name: &lt;input type="text" id="subName"&gt;&lt;br&gt;&lt;br&gt;
+  CIE Marks:    &lt;input type="number" id="cie"&gt;&lt;br&gt;&lt;br&gt;
+  SEE Marks:    &lt;input type="number" id="see"&gt;&lt;br&gt;&lt;br&gt;
+  &lt;button type="button" id="showBtn"&gt;Show Details&lt;/button&gt;
+
+  &lt;h3&gt;Result:&lt;/h3&gt;
+  &lt;div id="result"&gt;&lt;/div&gt;
+
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<div class="code"><div class="code-head"><span class="code-name">Q03_student_closure/script.js</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">// Q3: Manage student data with a CLOSURE.</span>
+<span class="c">// cie and see are PRIVATE: they are only parameters of createStudent.</span>
+<span class="c">// Nobody outside can read or change them; only the inner functions can use them.</span>
+
+function createStudent(usn, subjectCode, subjectName, cie, see) {
+  return {
+    usn: usn,                      <span class="c">// public (anyone can read)</span>
+    subjectCode: subjectCode,      <span class="c">// public</span>
+    subjectName: subjectName,      <span class="c">// public</span>
+
+    getTotal: function () {        <span class="c">// inner function -&gt; remembers cie and see (closure)</span>
+      return cie + see;
+    },
+
+    display: function () {
+      return "USN: " + usn +
+             " | Subject: " + subjectCode + " - " + subjectName +
+             " | Total Marks: " + this.getTotal();
+    }
+  };
+}
+
+document.getElementById("showBtn").onclick = function () {
+  let usn     = document.getElementById("usn").value;
+  let subCode = document.getElementById("subCode").value;
+  let subName = document.getElementById("subName").value;
+  let cie     = Number(document.getElementById("cie").value);   <span class="c">// text -&gt; number</span>
+  let see     = Number(document.getElementById("see").value);
+
+  let student = createStudent(usn, subCode, subName, cie, see);
+
+  document.getElementById("result").innerHTML =
+    student.display() + "&lt;br&gt;" +
+    "Trying student.cie from outside gives: " + student.cie;   <span class="c">// undefined -&gt; it is private!</span>
+
+  console.log(student.display());
+};</code></pre></div>
+    <details>
+      <summary>Line by line</summary>
+      <ul>
+        <li><code>function createStudent(usn, subjectCode, subjectName, cie, see)</code>: five inputs. Parameters behave like variables inside the function.</li>
+        <li><code>return { ... }</code>: hand back an object. <code>usn</code>, <code>subjectCode</code> and <code>subjectName</code> are copied onto it (public). <code>cie</code> and <code>see</code> are not.</li>
+        <li><code>getTotal: function () { return cie + see; }</code>: a method (a function inside an object). It remembers <code>cie</code> and <code>see</code>: closure.</li>
+        <li><code>display</code>: builds the details line. <code>this.getTotal()</code> means "the getTotal of this same object".</li>
+        <li>In the click handler, <code>Number(...)</code> turns the marks into numbers. Without it, <code>"45" + "40"</code> gives <code>"4540"</code>.</li>
+        <li>The result also prints <code>student.cie</code>, which shows <code>undefined</code>: proof that the marks are private.</li>
+      </ul>
+    </details>
+    <p><span class="label">You should see</span> (USN 1MS23CS001, 23CS51, FSD, CIE 45, SEE 40):</p>
+<div class="code term"><div class="code-head"><span class="code-name">result area</span></div><pre><code>USN: 1MS23CS001 | Subject: 23CS51 - FSD | Total Marks: 85
+Trying student.cie from outside gives: undefined</code></pre></div>
+  </article>
+
+  <!-- ---------------- Q1 -->
+  <article class="q" id="a1">
+    <h3>Q1 · translate(): double every consonant with an "o" between</h3>
+    <div class="ask"><b>Question:</b> Write a function <code>translate()</code> that will translate a text, i.e. double every consonant and place an occurrence of "o" in between. For example, <code>translate("this is fun")</code> should return the string <code>"tothohisos isos fofunon"</code>.</div>
+    <p><span class="label">In plain words:</span> go through the text one letter at a time. A consonant (any letter that isn't a, e, i, o, u) becomes letter + "o" + letter: <code>t</code> → <code>tot</code>. Vowels, spaces and symbols stay as they are.</p>
+    <p><span class="label">The idea:</span> start with an empty answer and add a piece for every letter, in a loop.</p>
+<div class="code"><div class="code-head"><span class="code-name">Q01_translate/translate.html</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Q1 - translate()&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h2&gt;Q1: translate() - double every consonant with an "o" in between&lt;/h2&gt;
+
+  &lt;script&gt;
+    <span class="c">// translate("this is fun") should give "tothohisos isos fofunon"</span>
+    function translate(text) {
+      let consonants = "bcdfghjklmnpqrstvwxyz";   <span class="c">// every letter that is NOT a vowel</span>
+      let result = "";                            <span class="c">// we build the answer here, one piece at a time</span>
+
+      for (let i = 0; i &lt; text.length; i++) {     <span class="c">// look at each character one by one</span>
+        let ch = text[i];
+
+        if (consonants.includes(ch.toLowerCase())) {
+          result = result + ch + "o" + ch;        <span class="c">// consonant: t -&gt; tot</span>
+        } else {
+          result = result + ch;                   <span class="c">// vowel / space / symbol: keep as it is</span>
+        }
+      }
+      return result;
+    }
+
+    <span class="c">// ---- show the output ----</span>
+    let input = "this is fun";
+    let output = translate(input);
+
+    document.write("Input: " + input + "&lt;br&gt;");
+    document.write("Output: " + output);
+    console.log(output);
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+    <details>
+      <summary>Line by line</summary>
+      <ul>
+        <li><code>let consonants = "bcdfghjklmnpqrstvwxyz";</code>: all 21 consonants in one string, so we can ask "is this letter in here?".</li>
+        <li><code>let result = "";</code>: the answer starts empty.</li>
+        <li><code>for (let i = 0; i &lt; text.length; i++)</code>: <code>i</code> goes 0, 1, 2… up to the last position.</li>
+        <li><code>let ch = text[i];</code>: the character at position <code>i</code>.</li>
+        <li><code>consonants.includes(ch.toLowerCase())</code>: is it a consonant? <code>toLowerCase</code> makes <code>T</code> count too.</li>
+        <li><code>result = result + ch + "o" + ch;</code>: consonant: add three characters.</li>
+        <li><code>result = result + ch;</code>: anything else: add it unchanged.</li>
+        <li><code>return result;</code>: hand back the finished text.</li>
+      </ul>
+    </details>
+    <p><span class="label">You should see:</span> <code>Input: this is fun</code> and <code>Output: tothohisos isos fofunon</code>.</p>
+  </article>
+
+  <!-- ---------------- Q4 -->
+  <article class="q" id="a4">
+    <h3>Q4 · pluralize(noun, number)</h3>
+    <div class="ask"><b>Question:</b> Write a JavaScript function named <code>pluralize</code> that a. takes 2 arguments, a noun and a number; b. returns the number and pluralized form, like "5 cats" or "1 dog".</div>
+    <p><span class="label">In plain words:</span> if the number is 1, keep the word as it is. Otherwise add "s". Words like sheep or goose are a bonus; the lookup object handles them.</p>
+<div class="code"><div class="code-head"><span class="code-name">Q04_pluralize/pluralize.html</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Q4 - pluralize()&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h2&gt;Q4: pluralize(noun, number)&lt;/h2&gt;
+
+  &lt;script&gt;
+    <span class="c">// pluralize("cat", 5) -&gt; "5 cats"     pluralize("dog", 1) -&gt; "1 dog"</span>
+    function pluralize(noun, number) {
+      <span class="c">// words that do NOT just add "s" (bonus part of the question)</span>
+      let special = { sheep: "sheep", goose: "geese", mouse: "mice",
+                      child: "children", person: "people", fish: "fish" };
+
+      if (number === 1) {
+        return number + " " + noun;             <span class="c">// exactly one: no change</span>
+      }
+      if (special[noun] !== undefined) {
+        return number + " " + special[noun];    <span class="c">// special word: look it up</span>
+      }
+      return number + " " + noun + "s";         <span class="c">// normal word: add "s"</span>
+    }
+
+    <span class="c">// ---- call it a few times and show the results ----</span>
+    document.write(pluralize("cat", 5) + "&lt;br&gt;");     <span class="c">// 5 cats</span>
+    document.write(pluralize("dog", 1) + "&lt;br&gt;");     <span class="c">// 1 dog</span>
+    document.write(pluralize("sheep", 3) + "&lt;br&gt;");   <span class="c">// 3 sheep</span>
+    document.write(pluralize("goose", 2) + "&lt;br&gt;");   <span class="c">// 2 geese</span>
+    document.write(pluralize("book", 0) + "&lt;br&gt;");    <span class="c">// 0 books</span>
+
+    console.log(pluralize("cat", 5));
+    console.log(pluralize("dog", 1));
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+    <details>
+      <summary>Line by line</summary>
+      <ul>
+        <li><code>let special = { sheep: "sheep", goose: "geese", ... }</code>: an object used as a lookup table: word → its plural.</li>
+        <li><code>if (number === 1)</code>: exactly one: return <code>"1 dog"</code> with no change.</li>
+        <li><code>if (special[noun] !== undefined)</code>: is this word in the table? <code>special["goose"]</code> is <code>"geese"</code>; <code>special["cat"]</code> is <code>undefined</code>.</li>
+        <li><code>return number + " " + noun + "s";</code>: the normal case. Don't forget the space.</li>
+      </ul>
+    </details>
+    <p><span class="label">You should see:</span> 5 cats, 1 dog, 3 sheep, 2 geese, 0 books (zero takes the plural in English).</p>
+  </article>
+
+  <!-- ---------------- Q5 -->
+  <article class="q" id="a5">
+    <h3>Q5 · vowelCount() run with npm start</h3>
+    <div class="ask"><b>Question:</b> Write an npm script having a function <code>vowelCount()</code> that takes a string as input and counts the number of occurrences of each vowel in the string. (Hint: run the program through <code>npm start</code>.) Example input: <code>vowelCount(' Le Tour de France ')</code>. Output: <code>a, e, i, o, and u appear, respectively, 1, 3, 0, 1, 1 times.</code></div>
+    <p><span class="label">In plain words:</span> count a, e, i, o and u separately and print the five counts. Run it with <code>npm start</code> instead of <code>node vowel.js</code>.</p>
+    <p><span class="label">What npm start does:</span> npm opens <code>package.json</code>, finds <code>"scripts"</code> → <code>"start"</code>, and runs that command: <code>node vowel.js</code>. That's the whole trick.</p>
+<div class="code"><div class="code-head"><span class="code-name">Q05_vowel_count_npm/package.json</span><button class="copy" type="button">Copy</button></div><pre><code>{
+  "name": "vowel-count",
+  "version": "1.0.0",
+  "description": "Counts each vowel in a string",
+  "main": "vowel.js",
+  "scripts": {
+    "start": "node vowel.js"
+  }
+}</code></pre></div>
+<div class="code"><div class="code-head"><span class="code-name">Q05_vowel_count_npm/vowel.js</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">// Q5: vowelCount() counts how many times EACH vowel appears.</span>
+<span class="c">// Run it with:   npm start</span>
+<span class="c">// (npm start runs the "start" script written in package.json -&gt; "node vowel.js")</span>
+
+function vowelCount(str) {
+  let counts = { a: 0, e: 0, i: 0, o: 0, u: 0 };   <span class="c">// one counter per vowel</span>
+  let lower = str.toLowerCase();                    <span class="c">// so "A" and "a" count the same</span>
+
+  for (let i = 0; i &lt; lower.length; i++) {
+    let ch = lower[i];
+    if (counts[ch] !== undefined) {                 <span class="c">// is this character one of a,e,i,o,u ?</span>
+      counts[ch] = counts[ch] + 1;                  <span class="c">// yes -&gt; add 1 to its counter</span>
+    }
+  }
+  return counts;
+}
+
+<span class="c">// use the text typed after "npm start --" if given, else the example from the question</span>
+let input = process.argv[2] || " Le Tour de France ";
+let c = vowelCount(input);
+
+console.log("Input: '" + input + "'");
+console.log("a, e, i, o, and u appear, respectively, " +
+            c.a + ", " + c.e + ", " + c.i + ", " + c.o + ", " + c.u + " times.");</code></pre></div>
+    <details>
+      <summary>Line by line</summary>
+      <ul>
+        <li><code>let counts = { a: 0, e: 0, i: 0, o: 0, u: 0 };</code>: one counter per vowel.</li>
+        <li><code>str.toLowerCase()</code>: so <code>A</code> and <code>a</code> count the same.</li>
+        <li><code>if (counts[ch] !== undefined)</code>: <code>counts["e"]</code> exists (it's a number), <code>counts["T"]</code> doesn't. So this asks "is <code>ch</code> a vowel?".</li>
+        <li><code>counts[ch] = counts[ch] + 1;</code>: add one to that vowel's counter.</li>
+        <li><code>process.argv[2]</code>: the text typed after the command (if any). <code>||</code> falls back to the example from the question.</li>
+      </ul>
+    </details>
+    <p><span class="label">Run it:</span> open the <code>Q05_vowel_count_npm</code> folder in VS Code, open the terminal:</p>
+<div class="code"><div class="code-head"><span class="code-name">terminal</span><button class="copy" type="button">Copy</button></div><pre><code>npm start
+npm start -- "Programming in JavaScript"</code></pre></div>
+<div class="code term"><div class="code-head"><span class="code-name">output of npm start</span></div><pre><code>Input: ' Le Tour de France '
+a, e, i, o, and u appear, respectively, 1, 3, 0, 1, 1 times.</code></pre></div>
+    <p><span class="label">Making it from nothing:</span> in an empty folder run <code>npm init -y</code> (creates <code>package.json</code>), then add <code>"start": "node vowel.js"</code> inside <code>"scripts"</code>.</p>
+    <div class="trap">
+      <p class="trap-title">Mistakes</p>
+      <ul>
+        <li><code>package.json</code> is strict: double quotes only, commas between items, <b>no</b> comma after the last item.</li>
+        <li>Running <code>npm start</code> from the wrong folder: <i>Could not read package.json</i>. <code>cd</code> into the folder first.</li>
+        <li>The npm.ps1 error on Windows: use <code>npm.cmd start</code> (see <a href="#setup">Setup</a>).</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ---------------- Q6 -->
+  <article class="q" id="a6">
+    <h3>Q6 · notBad()</h3>
+    <div class="ask"><b>Question:</b> Write a JavaScript function called <code>notBad</code> that takes a single argument, a string. a. Find the first appearance of the substrings 'not' and 'bad'. b. If 'bad' follows 'not', replace the whole 'not'…'bad' substring with 'good' and return the result. c. If it doesn't find 'not' and 'bad' in the right order (or at all), return the original sentence. Examples: <code>notBad('This dinner is not that bad!')</code> → <code>'This dinner is good!'</code>; <code>notBad('This dinner is bad!')</code> → <code>'This dinner is bad!'</code>.</div>
+    <p><span class="label">The idea:</span> <code>indexOf</code> finds where each word starts (or <code>-1</code> if it's missing). If both exist and "bad" comes later, glue together: the part before "not" + "good" + the part after "bad".</p>
+<div class="code"><div class="code-head"><span class="code-name">Q06_notBad/notBad.html</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Q6 - notBad()&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h2&gt;Q6: notBad(sentence)&lt;/h2&gt;
+
+  &lt;script&gt;
+    <span class="c">// If "bad" comes AFTER "not", replace the whole "not ... bad" part with "good".</span>
+    <span class="c">// Otherwise return the sentence unchanged.</span>
+    function notBad(sentence) {
+      let notIndex = sentence.indexOf("not");   <span class="c">// position of first "not"  (-1 if missing)</span>
+      let badIndex = sentence.indexOf("bad");   <span class="c">// position of first "bad"  (-1 if missing)</span>
+
+      if (notIndex !== -1 &amp;&amp; badIndex !== -1 &amp;&amp; badIndex &gt; notIndex) {
+        <span class="c">// part before "not"  +  "good"  +  part after "bad"  ("bad" is 3 letters long)</span>
+        return sentence.slice(0, notIndex) + "good" + sentence.slice(badIndex + 3);
+      }
+      return sentence;                          <span class="c">// wrong order or missing: no change</span>
+    }
+
+    <span class="c">// ---- test it ----</span>
+    document.write(notBad("This dinner is not that bad!") + "&lt;br&gt;");  <span class="c">// This dinner is good!</span>
+    document.write(notBad("This movie is not so bad!") + "&lt;br&gt;");     <span class="c">// This movie is good!</span>
+    document.write(notBad("This dinner is bad!") + "&lt;br&gt;");           <span class="c">// This dinner is bad!</span>
+
+    console.log(notBad("This dinner is not that bad!"));
+    console.log(notBad("This dinner is bad!"));
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+    <details>
+      <summary>Worked through, character by character</summary>
+      <p><code>"This dinner is not that bad!"</code>: "not" starts at position 15, "bad" at 24.</p>
+      <ul>
+        <li><code>sentence.slice(0, 15)</code> → <code>"This dinner is "</code> (everything before "not")</li>
+        <li><code>"good"</code></li>
+        <li><code>sentence.slice(24 + 3)</code> → <code>"!"</code> (everything after "bad"; "bad" is 3 letters long)</li>
+        <li>Joined: <code>"This dinner is good!"</code></li>
+      </ul>
+      <p>For <code>"This dinner is bad!"</code>, "not" is missing (<code>-1</code>), so the sentence comes back unchanged.</p>
+    </details>
+    <p><span class="label">You should see:</span> This dinner is good! / This movie is good! / This dinner is bad!</p>
+    <p><span class="label">Mistake:</span> <code>sentence.replace("not", "good")</code> only swaps the word "not" and leaves "that bad" behind.</p>
+  </article>
+
+  <!-- ---------------- Q7 -->
+  <article class="q" id="a7">
+    <h3>Q7 · Stack and Queue using modules</h3>
+    <div class="ask"><b>Question:</b> Write a JavaScript program to implement Stack and Queue using modules.</div>
+    <p><span class="label">In plain words:</span></p>
+    <ul>
+      <li>A <b>stack</b> is a pile of plates: you add on top and take from the top. <b>Last In, First Out</b> (LIFO).</li>
+      <li>A <b>queue</b> is a line at a ticket counter: join at the back, leave from the front. <b>First In, First Out</b> (FIFO).</li>
+      <li>A <b>module</b> is a separate <code>.js</code> file that shares chosen functions with <code>module.exports</code>. Another file loads it with <code>require("./file.js")</code>.</li>
+    </ul>
+<div class="code"><div class="code-head"><span class="code-name">Q07_stack_queue_modules/stack.js</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">// stack.js  -- a STACK module (Last In, First Out: like a pile of plates)</span>
+let items = [];
+
+function push(element) {          <span class="c">// put on top</span>
+  items.push(element);
+  console.log("Pushed " + element);
+}
+
+function pop() {                  <span class="c">// take from top</span>
+  if (items.length === 0) {
+    return "Stack is empty";
+  }
+  return items.pop();
+}
+
+function peek() {                 <span class="c">// look at top without removing</span>
+  if (items.length === 0) {
+    return "Stack is empty";
+  }
+  return items[items.length - 1];
+}
+
+function isEmpty() {
+  return items.length === 0;
+}
+
+function display() {
+  console.log("Stack (bottom -&gt; top): " + items.join(", "));
+}
+
+<span class="c">// make these functions usable from other files</span>
+module.exports = {
+  push: push,
+  pop: pop,
+  peek: peek,
+  isEmpty: isEmpty,
+  display: display
+};</code></pre></div>
+<div class="code"><div class="code-head"><span class="code-name">Q07_stack_queue_modules/queue.js</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">// queue.js  -- a QUEUE module (First In, First Out: like a line at a ticket counter)</span>
+let items = [];
+
+function enqueue(element) {       <span class="c">// join at the back</span>
+  items.push(element);
+  console.log("Enqueued " + element);
+}
+
+function dequeue() {              <span class="c">// leave from the front</span>
+  if (items.length === 0) {
+    return "Queue is empty";
+  }
+  return items.shift();
+}
+
+function front() {                <span class="c">// look at the front without removing</span>
+  if (items.length === 0) {
+    return "Queue is empty";
+  }
+  return items[0];
+}
+
+function isEmpty() {
+  return items.length === 0;
+}
+
+function display() {
+  console.log("Queue (front -&gt; back): " + items.join(", "));
+}
+
+module.exports = {
+  enqueue: enqueue,
+  dequeue: dequeue,
+  front: front,
+  isEmpty: isEmpty,
+  display: display
+};</code></pre></div>
+<div class="code"><div class="code-head"><span class="code-name">Q07_stack_queue_modules/main.js</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">// main.js -- uses the two modules.   Run with:  node main.js</span>
+let stack = require("./stack.js");   <span class="c">// load our stack module</span>
+let queue = require("./queue.js");   <span class="c">// load our queue module</span>
+
+console.log("----- STACK -----");
+stack.push(10);
+stack.push(20);
+stack.push(30);
+stack.display();                                  <span class="c">// 10, 20, 30</span>
+console.log("Top element: " + stack.peek());      <span class="c">// 30</span>
+console.log("Popped: " + stack.pop());            <span class="c">// 30</span>
+stack.display();                                  <span class="c">// 10, 20</span>
+
+console.log("----- QUEUE -----");
+queue.enqueue(10);
+queue.enqueue(20);
+queue.enqueue(30);
+queue.display();                                  <span class="c">// 10, 20, 30</span>
+console.log("Front element: " + queue.front());   <span class="c">// 10</span>
+console.log("Dequeued: " + queue.dequeue());      <span class="c">// 10</span>
+queue.display();                                  <span class="c">// 20, 30</span></code></pre></div>
+    <details>
+      <summary>Line by line</summary>
+      <ul>
+        <li><code>let items = [];</code>: each module has its own private array. <code>main.js</code> can't touch it directly; it can only use the exported functions.</li>
+        <li>Stack: <code>items.push(x)</code> adds at the end (the top); <code>items.pop()</code> removes from the end; <code>items[items.length - 1]</code> is the top.</li>
+        <li>Queue: <code>items.push(x)</code> adds at the end (the back); <code>items.shift()</code> removes from the start (the front); <code>items[0]</code> is the front.</li>
+        <li><code>module.exports = { push: push, ... }</code>: the list of functions other files may use.</li>
+        <li><code>let stack = require("./stack.js");</code>: load the module. <code>./</code> means "in this folder". Now <code>stack.push(10)</code> works.</li>
+      </ul>
+    </details>
+    <p><span class="label">Run it:</span> open the folder in VS Code, terminal: <code>node main.js</code></p>
+<div class="code term"><div class="code-head"><span class="code-name">output</span></div><pre><code>----- STACK -----
+Pushed 10
+Pushed 20
+Pushed 30
+Stack (bottom -&gt; top): 10, 20, 30
+Top element: 30
+Popped: 30
+Stack (bottom -&gt; top): 10, 20
+----- QUEUE -----
+Enqueued 10
+Enqueued 20
+Enqueued 30
+Queue (front -&gt; back): 10, 20, 30
+Front element: 10
+Dequeued: 10
+Queue (front -&gt; back): 20, 30</code></pre></div>
+    <div class="trap">
+      <p class="trap-title">Mistakes</p>
+      <ul>
+        <li><code>require("stack.js")</code> without <code>./</code>: Node looks for an installed package and says <i>Cannot find module</i>.</li>
+        <li>Forgetting <code>module.exports</code>: <i>stack.push is not a function</i>.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ---------------- Q8 -->
+  <article class="q" id="a8">
+    <h3>Q8 · XHTML form with validation alerts</h3>
+    <div class="ask"><b>Question:</b> Develop, test, and validate an XHTML document that collects the following information from the user: last name, first name, middle initial, age (restricted to be greater than 17), and weight (restricted to the range of 45–75). You must have event handlers for the form elements that collect this information that check the input data for correctness. Messages in alert windows must be produced when errors are detected.</div>
+    <p><span class="label">In plain words:</span> a form with five boxes. Every time a box changes, a function checks it and shows an <code>alert</code> if it's wrong. Submit checks everything again.</p>
+    <p><span class="label">XHTML</span> is stricter HTML: lowercase tags, every tag closed (<code>&lt;br /&gt;</code>, <code>&lt;input ... /&gt;</code>), attribute values in quotes, and the XHTML doctype at the top. In XHTML Strict, form boxes must sit inside a block such as <code>&lt;p&gt;</code>.</p>
+<div class="code"><div class="code-head"><span class="code-name">Q08_form_validation/form.html</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"&gt;
+&lt;html xmlns="http://www.w3.org/1999/xhtml"&gt;
+&lt;head&gt;
+  &lt;title&gt;Q8 - Form Validation&lt;/title&gt;
+  &lt;script type="text/javascript" src="validate.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h2&gt;Personal Details&lt;/h2&gt;
+
+  <span class="c">&lt;!-- onsubmit runs validateForm() when Submit is clicked --&gt;</span>
+  &lt;form id="myForm" action="" onsubmit="return validateForm();"&gt;
+    &lt;p&gt;
+      Last name:      &lt;input type="text" id="lastName"      onchange="checkLastName();" /&gt;&lt;br /&gt;&lt;br /&gt;
+      First name:     &lt;input type="text" id="firstName"     onchange="checkFirstName();" /&gt;&lt;br /&gt;&lt;br /&gt;
+      Middle initial: &lt;input type="text" id="middleInitial" onchange="checkMiddleInitial();" maxlength="1" /&gt;&lt;br /&gt;&lt;br /&gt;
+      Age:            &lt;input type="text" id="age"           onchange="checkAge();" /&gt;&lt;br /&gt;&lt;br /&gt;
+      Weight (kg):    &lt;input type="text" id="weight"        onchange="checkWeight();" /&gt;&lt;br /&gt;&lt;br /&gt;
+      &lt;input type="submit" value="Submit" /&gt;
+      &lt;input type="reset"  value="Reset" /&gt;
+    &lt;/p&gt;
+  &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<div class="code"><div class="code-head"><span class="code-name">Q08_form_validation/validate.js</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">// validate.js -- event handlers that check each field and show an alert on error.</span>
+<span class="c">// Each function returns true (ok) or false (error).</span>
+
+<span class="c">// /^[A-Za-z]+$/  means: from start (^) to end ($), ONLY letters, at least one (+)</span>
+function checkName(id, label) {
+  let value = document.getElementById(id).value;
+  if (!/^[A-Za-z]+$/.test(value)) {
+    alert(label + " must contain only letters and cannot be empty.");
+    return false;
+  }
+  return true;
+}
+
+function checkLastName() {
+  return checkName("lastName", "Last name");
+}
+
+function checkFirstName() {
+  return checkName("firstName", "First name");
+}
+
+function checkMiddleInitial() {
+  let value = document.getElementById("middleInitial").value;
+  if (!/^[A-Za-z]$/.test(value)) {           <span class="c">// exactly ONE letter</span>
+    alert("Middle initial must be exactly one letter.");
+    return false;
+  }
+  return true;
+}
+
+function checkAge() {
+  let value = document.getElementById("age").value;
+  let age = Number(value);
+  if (value.trim() === "" || isNaN(age) || age &lt;= 17) {
+    alert("Age must be a number greater than 17.");
+    return false;
+  }
+  return true;
+}
+
+function checkWeight() {
+  let value = document.getElementById("weight").value;
+  let weight = Number(value);
+  if (value.trim() === "" || isNaN(weight) || weight &lt; 45 || weight &gt; 75) {
+    alert("Weight must be a number from 45 to 75.");
+    return false;
+  }
+  return true;
+}
+
+<span class="c">// runs when Submit is clicked. &amp;&amp; stops at the first field that is wrong.</span>
+function validateForm() {
+  if (checkLastName() &amp;&amp; checkFirstName() &amp;&amp; checkMiddleInitial() &amp;&amp; checkAge() &amp;&amp; checkWeight()) {
+    alert("All details are correct. Form submitted!");
+  }
+  return false;   <span class="c">// false = stay on this page (so you can show the output)</span>
+}</code></pre></div>
+    <details>
+      <summary>Line by line</summary>
+      <ul>
+        <li><code>onchange="checkAge();"</code>: an <b>event handler</b>. It runs when you change the box and leave it (press <kbd>Tab</kbd> or click elsewhere).</li>
+        <li><code>onsubmit="return validateForm();"</code>: runs when Submit is clicked. <code>return false</code> keeps you on the page.</li>
+        <li><code>/^[A-Za-z]+$/</code> is a <b>regular expression</b> (a text pattern): <code>^</code> start, <code>[A-Za-z]</code> one letter, <code>+</code> one or more, <code>$</code> end. So: only letters, at least one. <code>.test(value)</code> answers true or false.</li>
+        <li><code>/^[A-Za-z]$/</code> (no <code>+</code>): exactly one letter, for the middle initial.</li>
+        <li>Age: empty, not a number, or 17 and below → alert. Weight: empty, not a number, below 45 or above 75 → alert.</li>
+        <li><code>checkLastName() &amp;&amp; checkFirstName() &amp;&amp; ...</code>: <code>&amp;&amp;</code> stops at the first <code>false</code>, so you get one alert at a time.</li>
+      </ul>
+    </details>
+    <p><span class="label">Test it:</span> double-click <code>form.html</code>. Type <code>15</code> in Age and press <kbd>Tab</kbd>: <i>Age must be a number greater than 17.</i> Type <code>90</code> in Weight: <i>Weight must be a number from 45 to 75.</i> Fill everything correctly and Submit: <i>All details are correct. Form submitted!</i></p>
+    <p><span class="label">"Validate" in the question</span> means checking the XHTML at <a href="https://validator.w3.org/#validate_by_upload" target="_blank" rel="noopener">validator.w3.org</a> (Validate by File Upload). This file passes the XHTML 1.0 Strict rules.</p>
+  </article>
+
+  <!-- ---------------- Q9 -->
+  <article class="q" id="a9">
+    <h3>Q9 · Anonymous functions</h3>
+    <div class="ask"><b>Question:</b> Write a JavaScript program using anonymous functions. A. Create an anonymous function assigned to a variable to calculate the sum of two numbers. B. Create another anonymous function to display whether the entered number is even or odd. C. Display both results on the browser using <code>document.write()</code> or console output.</div>
+    <p><span class="label">The idea:</span> <code>let sum = function (a, b) { ... }</code>: the function has no name of its own; you call it through the variable. Numbers come from <code>prompt</code> pop-ups, so <code>Number()</code> is needed.</p>
+<div class="code"><div class="code-head"><span class="code-name">Q09_anonymous_functions/anonymous.html</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Q9 - Anonymous Functions&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h2&gt;Q9: Anonymous Functions&lt;/h2&gt;
+
+  &lt;script&gt;
+    <span class="c">// A. anonymous function (a function with NO name) stored in a variable</span>
+    let sum = function (a, b) {
+      return a + b;
+    };
+
+    <span class="c">// B. another anonymous function: even or odd?</span>
+    let evenOdd = function (n) {
+      if (n % 2 === 0) {          <span class="c">// % gives the remainder. remainder 0 when divided by 2 -&gt; even</span>
+        return "Even";
+      } else {
+        return "Odd";
+      }
+    };
+
+    <span class="c">// read numbers from the user (prompt gives text, Number() turns it into a number)</span>
+    let x = Number(prompt("Enter first number for SUM:"));
+    let y = Number(prompt("Enter second number for SUM:"));
+    let n = Number(prompt("Enter a number to check EVEN or ODD:"));
+
+    <span class="c">// C. show both results on the page AND in the console</span>
+    document.write("Sum of " + x + " and " + y + " is " + sum(x, y) + "&lt;br&gt;");
+    document.write(n + " is " + evenOdd(n));
+
+    console.log("Sum of " + x + " and " + y + " is " + sum(x, y));
+    console.log(n + " is " + evenOdd(n));
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+    <details>
+      <summary>Line by line</summary>
+      <ul>
+        <li><code>let sum = function (a, b) { return a + b; };</code>: part A.</li>
+        <li><code>n % 2 === 0</code>: the remainder after dividing by 2 is 0, so the number is even (part B).</li>
+        <li><code>Number(prompt("..."))</code>: <code>prompt</code> asks and gives back text; <code>Number</code> makes it a number. Without it, 10 + 20 gives <code>"1020"</code>.</li>
+        <li><code>document.write</code> puts the results on the page; <code>console.log</code> in the console (part C).</li>
+      </ul>
+    </details>
+    <p><span class="label">Run it:</span> double-click; answer the three pop-ups (for example 10, 20, 7). <span class="label">You should see:</span> <i>Sum of 10 and 20 is 30</i> and <i>7 is Odd</i>.</p>
+  </article>
+</section>
+
+
+<!-- ===================================================== NODE -->
+<section id="node">
+  <h2>Node, Express and MongoDB from zero</h2>
+  <p class="sub">Part B is one pattern repeated. Learn the pattern once and every question becomes fill-in-the-blanks.</p>
+
+  <h3>What a server is</h3>
+  <p>When you open a website, your browser sends a <b>request</b> to another program, the <b>server</b>, which sends back a <b>response</b>: a page, or data. In Part B you write the server.</p>
+  <p>Every request has a <b>method</b> and a <b>path</b>, like <code>GET /items</code> or <code>DELETE /items/IT01</code>. The four methods match the four things you do with data, called <b>CRUD</b>:</p>
+  <div class="table-wrap"><table>
+    <tr><th>CRUD</th><th>Method</th><th>Example</th><th>Who sends it</th></tr>
+    <tr><td><b>C</b>reate</td><td><code>POST</code></td><td><code>POST /items</code>: store a new item</td><td>a form's Submit button</td></tr>
+    <tr><td><b>R</b>ead</td><td><code>GET</code></td><td><code>GET /items</code>: list items</td><td>typing the address in the browser, a link</td></tr>
+    <tr><td><b>U</b>pdate</td><td><code>PUT</code></td><td><code>PUT /complaints/C1</code>: change one</td><td>JavaScript <code>fetch</code>, the tests, curl</td></tr>
+    <tr><td><b>D</b>elete</td><td><code>DELETE</code></td><td><code>DELETE /items/IT01</code>: remove one</td><td>JavaScript <code>fetch</code>, the tests, curl</td></tr>
+  </table></div>
+  <p>The response carries a <b>status code</b>: <code>200</code> OK, <code>201</code> Created, <code>400</code> Bad Request (the input is wrong), <code>404</code> Not Found, <code>500</code> the server crashed. Data travels as <b>JSON</b>, which looks exactly like JavaScript objects: <code>{"itemId":"IT01","price":5}</code>. A list is a JSON <b>array</b>: <code>[{...}, {...}]</code>, and an empty list is <code>[]</code>.</p>
+
+  <h3>Node and npm</h3>
+  <ul>
+    <li><code>node server.js</code> runs a JavaScript file in the terminal. A server keeps running until you press <kbd>Ctrl</kbd> + <kbd>C</kbd>.</li>
+    <li><b>npm</b> downloads packages into a folder called <code>node_modules</code>. <code>package.json</code> lists which ones the app needs (<code>express</code>, <code>mongodb</code>). <code>npm install</code> downloads them (needs internet). The kit tester does this for you the first time.</li>
+    <li><code>require('express')</code> loads a package, just like <code>require("./stack.js")</code> loaded your own module in Q7.</li>
+  </ul>
+
+  <h3>Express: the package that makes servers short</h3>
+<div class="code"><div class="code-head"><span class="code-name">one route</span><button class="copy" type="button">Copy</button></div><pre><code>app.get('/hello', (req, res) =&gt; {
+  res.send('Hi!');
+});</code></pre></div>
+  <p>Read it as: "when a <b>GET</b> request for <b>/hello</b> arrives, run this function". <code>req</code> is the request (what came in), <code>res</code> is the response (what you send back). <code>(req, res) =&gt; { ... }</code> is an arrow function, a short anonymous function.</p>
+  <div class="table-wrap"><table>
+    <tr><th>You write</th><th>It means</th></tr>
+    <tr><td><code>req.body.price</code></td><td>The form field named <code>price</code>. Always text.</td></tr>
+    <tr><td><code>req.params.itemId</code></td><td>Part of the path. Route <code>/items/:itemId</code> + request <code>/items/IT01</code> → <code>"IT01"</code>.</td></tr>
+    <tr><td><code>res.json(data)</code></td><td>Send <code>data</code> back as JSON (status 200).</td></tr>
+    <tr><td><code>res.status(201).json(data)</code></td><td>Same, with status 201 Created.</td></tr>
+    <tr><td><code>return res.status(404).json({ error: '...' })</code></td><td>Send an error and stop this function (<code>return</code>).</td></tr>
+    <tr><td><code>app.use(express.urlencoded({ extended: false }))</code></td><td>Reads submitted forms into <code>req.body</code>. Without it, <code>req.body</code> is empty.</td></tr>
+    <tr><td><code>app.use(express.json())</code></td><td>Reads JSON bodies (what <code>fetch</code> sends) into <code>req.body</code>.</td></tr>
+    <tr><td><code>app.use(express.static(path.join(__dirname, 'public')))</code></td><td>Serves the files in <code>public</code>. <code>public/index.html</code> becomes the page at <code>/</code>.</td></tr>
+    <tr><td><code>app.listen(port, ...)</code></td><td>Start waiting for requests on that port.</td></tr>
+  </table></div>
+
+  <h3>How a form reaches your server</h3>
+<div class="code"><div class="code-head"><span class="code-name">public/index.html</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;form method="post" action="/items"&gt;
+  Item ID: &lt;input type="text" name="itemId"&gt;
+  Price:   &lt;input type="number" name="price"&gt;
+  &lt;button type="submit"&gt;Save&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+  <p>Click Save and the browser sends <code>POST /items</code> with the body <code>itemId=IT01&amp;price=5</code>. In the server, <code>req.body.itemId</code> is <code>"IT01"</code> and <code>req.body.price</code> is <code>"5"</code>, <b>text</b>, even though the box was a number box. So: <code>Number(req.body.price)</code>.</p>
+  <ul>
+    <li><code>method="post"</code> and <code>action="/items"</code> must match the route you wrote: <code>app.post('/items', ...)</code>.</li>
+    <li>The <code>name</code> of each input must be exactly the field name from the question.</li>
+    <li>HTML forms can only send GET or POST. PUT and DELETE come from the tests, from <code>fetch()</code>, or from curl.</li>
+  </ul>
+
+  <h3>MongoDB</h3>
+  <p>A <b>database</b> holds <b>collections</b> (like tables), which hold <b>documents</b> (like rows), written as JavaScript objects: <code>{ itemId: "IT01", name: "Pencil", price: 5, quantity: 4 }</code>. MongoDB adds an <code>_id</code> to each one by itself; ignore it.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Do this</th><th>Write</th><th>You get back</th></tr>
+    <tr><td>Store one</td><td><code>await items.insertOne(item)</code></td><td>(nothing you need)</td></tr>
+    <tr><td>All of them</td><td><code>await items.find({}).toArray()</code></td><td>an array (empty <code>[]</code> if none)</td></tr>
+    <tr><td>Only matching ones</td><td><code>await items.find({ quantity: { $lt: 10 } }).toArray()</code></td><td>an array</td></tr>
+    <tr><td>Exactly one</td><td><code>await items.findOne({ itemId: "IT01" })</code></td><td>the document, or <code>null</code></td></tr>
+    <tr><td>Change one</td><td><code>await items.updateOne({ itemId: id }, { $set: { price: 7 } })</code></td><td><code>result.matchedCount</code> (0 = not found)</td></tr>
+    <tr><td>Remove one</td><td><code>await items.deleteOne({ itemId: id })</code></td><td><code>result.deletedCount</code></td></tr>
+    <tr><td>Remove all matching</td><td><code>await items.deleteMany({ fee: { $in: [0, null] } })</code></td><td><code>result.deletedCount</code></td></tr>
+  </table></div>
+  <p>The first <code>{ ... }</code> is always the <b>filter</b>: which documents. <code>{}</code> means all of them.</p>
+
+  <h3><code>async</code> and <code>await</code></h3>
+  <p>The database takes a moment to answer. <code>await</code> means "wait for the answer before going to the next line". Any function that uses <code>await</code> must start with <code>async</code>: <code>app.get('/items', async (req, res) =&gt; { ... })</code>. Forget <code>await</code> and you send back an empty <code>{}</code> instead of the data.</p>
+
+  <h3><code>process.env</code>: settings the lab gives you</h3>
+  <p><code>process.env.HOSTABLE_PORT_1</code> is the port your server must listen on. <code>process.env.MONGODB_URI</code> is the address of your own database. In the exam each student gets different values, so never type a number or address of your own: read them from <code>process.env</code>. The starter code already does this for the port.</p>
+
+  <h3 id="skeleton">The skeleton: every Part B answer starts like this</h3>
+<div class="code"><div class="code-head"><span class="code-name">server.js skeleton</span><button class="copy" type="button">Copy</button></div><pre><code>const express = require('express');
+const { MongoClient } = require('mongodb');
+const path = require('path');
+
+const app = express();
+const port = Number(process.env.HOSTABLE_PORT_1) || 3000;
+
+app.use(express.urlencoded({ extended: false }));
+app.use(express.json());
+app.use(express.static(path.join(__dirname, 'public')));
+
+const client = new MongoClient(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/labdb');
+const things = client.db().collection('things');      <span class="c">// rename for the question</span>
+
+<span class="c">// ---- routes go here ----</span>
+
+app.listen(port, () =&gt; {
+  console.log('Server listening on port ' + port);
+});</code></pre></div>
+  <details>
+    <summary>Line by line</summary>
+    <ul>
+      <li><code>require(...)</code> ×3: load Express, the MongoDB driver, and Node's <code>path</code> helper. <code>{ MongoClient }</code> takes just the <code>MongoClient</code> part of the package.</li>
+      <li><code>const app = express();</code>: create the app.</li>
+      <li><code>const port = Number(process.env.HOSTABLE_PORT_1) || 3000;</code>: the lab's port, or 3000 on your laptop.</li>
+      <li>The three <code>app.use</code> lines: read forms, read JSON, serve the <code>public</code> folder.</li>
+      <li><code>new MongoClient(process.env.MONGODB_URI || '...')</code>: the lab's database address, or a local one on your laptop.</li>
+      <li><code>client.db()</code> with <b>no name</b>: use the database named in the address. The Brief requires this. <code>.collection('things')</code>: the collection name is your choice.</li>
+      <li>You don't need <code>client.connect()</code>: the driver connects by itself on the first query.</li>
+      <li><code>app.listen</code>: start. Must be the last thing.</li>
+    </ul>
+  </details>
+  <p>In the exam the starter <code>server.js</code> already has the <code>require</code> lines, the port and the three <code>app.use</code> lines. You add the <code>MongoClient</code> lines, the routes, and the form.</p>
+
+  <h3 id="recipes">The recipe table: question words → code</h3>
+  <p>The Brief gives you the exact paths. This table gives you the line to write.</p>
+  <div class="table-wrap"><table>
+    <tr><th>The question says</th><th>Route (example)</th><th>The key line</th></tr>
+    <tr><td>Accept / store details from a web form</td><td><code>POST /things</code></td><td class="wrapcode"><code>await things.insertOne(thing);</code></td></tr>
+    <tr><td>Display / retrieve all</td><td><code>GET /things</code></td><td class="wrapcode"><code>await things.find({}).toArray()</code></td></tr>
+    <tr><td>…where a field is a value ("Pending", "Infosys")</td><td><code>GET /things/pending</code></td><td class="wrapcode"><code>find({ status: 'Pending' })</code></td></tr>
+    <tr><td>…where a number is less than 10</td><td><code>GET /things/low</code></td><td class="wrapcode"><code>find({ quantity: { $lt: 10 } })</code></td></tr>
+    <tr><td>…greater than / at least / at most / not equal</td><td></td><td class="wrapcode"><code>$gt</code> / <code>$gte</code> / <code>$lte</code> / <code>$ne</code></td></tr>
+    <tr><td>…where a field is 0 or null (or one of several values)</td><td></td><td class="wrapcode"><code>{ Exam_fee: { $in: [0, null] } }</code></td></tr>
+    <tr><td>…using a sum or difference of two fields</td><td><code>GET /things/low</code></td><td class="wrapcode">find all, then <code>.filter(h =&gt; h.Total - h.Used &lt; 10)</code></td></tr>
+    <tr><td>Find one by its ID</td><td></td><td class="wrapcode"><code>await things.findOne({ thingId: id })</code> (null if none)</td></tr>
+    <tr><td>Update a field of one ("mark as completed")</td><td><code>PUT /things/:thingId</code></td><td class="wrapcode"><code>updateOne({ thingId: req.params.thingId }, { $set: { Status: 'Completed' } })</code></td></tr>
+    <tr><td>Update to a value that was sent</td><td><code>PUT /things/:thingId</code></td><td class="wrapcode"><code>{ $set: { status: req.body.status } }</code></td></tr>
+    <tr><td>Add 1 to a count ("admit a patient")</td><td><code>POST /admit</code></td><td class="wrapcode"><code>updateOne({ thingId: id }, { $inc: { count: 1 } })</code></td></tr>
+    <tr><td>Take 1 away</td><td></td><td class="wrapcode"><code>{ $inc: { count: -1 } }</code></td></tr>
+    <tr><td>Delete one</td><td><code>DELETE /things/:thingId</code></td><td class="wrapcode"><code>deleteOne({ thingId: req.params.thingId })</code></td></tr>
+    <tr><td>Delete all that match</td><td><code>DELETE /things/unpaid</code></td><td class="wrapcode"><code>deleteMany({ fee: { $in: [0, null] } })</code></td></tr>
+    <tr><td>Not found</td><td></td><td class="wrapcode"><code>if (!found) return res.status(404).json({ error: 'Not found' });</code> or <code>if (result.matchedCount === 0)</code></td></tr>
+    <tr><td>A number field from the form</td><td></td><td class="wrapcode"><code>price: Number(req.body.price)</code></td></tr>
+    <tr><td>A field that starts with a fixed value</td><td></td><td class="wrapcode"><code>status: req.body.status || 'Pending'</code></td></tr>
+  </table></div>
+
+  <h3>Every route, in one picture</h3>
+<div class="code"><div class="code-head"><span class="code-name">the four route shapes</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">// CREATE: store what the form sent</span>
+app.post('/things', async (req, res) =&gt; {
+  const thing = {
+    thingId: req.body.thingId,
+    name: req.body.name,
+    count: Number(req.body.count)          <span class="c">// numbers: Number()</span>
+  };
+  await things.insertOne(thing);
+  res.status(201).json(thing);
+});
+
+<span class="c">// READ: a list (all, or only some)</span>
+app.get('/things/low', async (req, res) =&gt; {
+  const list = await things.find({ count: { $lt: 10 } }).toArray();
+  res.json(list);
+});
+
+<span class="c">// UPDATE: one, found by the :thingId in the path</span>
+app.put('/things/:thingId', async (req, res) =&gt; {
+  const result = await things.updateOne(
+    { thingId: req.params.thingId },
+    { $set: { status: req.body.status } }
+  );
+  if (result.matchedCount === 0) {
+    return res.status(404).json({ error: 'Not found' });
+  }
+  res.json({ thingId: req.params.thingId, status: req.body.status });
+});
+
+<span class="c">// DELETE: one, found by the :thingId in the path</span>
+app.delete('/things/:thingId', async (req, res) =&gt; {
+  await things.deleteOne({ thingId: req.params.thingId });
+  res.json({ deleted: req.params.thingId });
+});</code></pre></div>
+
+  <h3>Test your server by hand</h3>
+  <ul>
+    <li><b>The form:</b> open <code>http://localhost:3000</code> and submit it.</li>
+    <li><b>GET routes:</b> type the address: <code>http://localhost:3000/items</code> shows the JSON list.</li>
+    <li><b>PUT and DELETE from the browser:</b> open <code>http://localhost:3000</code>, press <kbd>F12</kbd> → Console, and type:</li>
+  </ul>
+<div class="code"><div class="code-head"><span class="code-name">browser console, on http://localhost:3000</span><button class="copy" type="button">Copy</button></div><pre><code>fetch('/items/IT01', { method: 'DELETE' }).then(r =&gt; r.text()).then(console.log)
+
+fetch('/complaints/C1', {
+  method: 'PUT',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ status: 'Resolved' })
+}).then(r =&gt; r.text()).then(console.log)</code></pre></div>
+  <p>Or from PowerShell with curl. Type <code>curl.exe</code>, not <code>curl</code> (in PowerShell plain <code>curl</code> is a different command):</p>
+<div class="code"><div class="code-head"><span class="code-name">PowerShell (second terminal)</span><button class="copy" type="button">Copy</button></div><pre><code>curl.exe http://localhost:3000/items
+curl.exe -X DELETE http://localhost:3000/items/IT01
+curl.exe -X PUT -d "status=Resolved" http://localhost:3000/complaints/C1
+curl.exe -X POST -d "Hospital_ID=H1" http://localhost:3000/admit</code></pre></div>
+
+  <div class="trap">
+    <p class="trap-title">Trap in the teacher's MongoDB slides</p>
+    <p>The WebLab slides connect like this:</p>
+<div class="code"><div class="code-head"><span class="code-name">old style: does nothing with today's driver</span><button class="copy" type="button">Copy</button></div><pre><code>MongoClient.connect(url, function (err, db) {
+  db.collection('students').insertOne({ name: 'Ravi' });
+});</code></pre></div>
+    <p>That's the old callback style. The MongoDB driver used now (version 6, the one in <code>package.json</code> and in the teacher's own <code>node_modules.zip</code>) no longer supports callbacks: this code runs <b>without any error and without doing anything</b>. I tested it. Use the <code>async</code>/<code>await</code> style on this page, which is also what the practice kit's starter code expects.</p>
+  </div>
+</section>
+
+<!-- ===================================================== PART B -->
+<section id="partb">
+  <h2>Part B: all four apps</h2>
+  <p class="sub">Each one is the skeleton plus three or four routes plus a form.</p>
+
+  <div class="panel">
+    <p class="label">Running a Part B folder</p>
+    <ol>
+      <li><b>Easiest:</b> the <a href="#trick">kit trick</a>. Copy <code>test.cmd</code> and <code>essentials_please_ignore</code> from the Inventory kit into the folder, run <code>.\test.cmd start</code>, open <code>http://localhost:3000</code>, and in a second terminal run <code>node check.js</code>.</li>
+      <li><b>If MongoDB is installed</b> on your laptop: <code>npm install</code> once, then <code>node server.js</code>. It uses <code>mongodb://127.0.0.1:27017/labdb</code>.</li>
+      <li><b>No internet for npm install?</b> Unzip the teacher's <code>node_modules.zip</code> (from WebLab) into the folder, so that the folder contains <code>node_modules\express</code>.</li>
+    </ol>
+    <p>Every folder has <code>setup.sh</code> and <code>start.sh</code> like the exam's, and a <code>package.json</code>, so <code>npm start</code> also starts it.</p>
+  </div>
+
+  <!-- ---------------- B1 -->
+  <article class="q" id="b1">
+    <h3>Q1 · Complaint Management API</h3>
+    <div class="ask"><b>Question:</b> Write a Complaint Management API using Node.js, Express, and MongoDB. Each complaint should include: Complaint ID, User Name, Issue, and Status. Implement a POST route to submit a new complaint. Implement a PUT route to update the status of a complaint (e.g. "In Progress", "Resolved"). Implement a GET route to retrieve all complaints that are currently pending.</div>
+    <div class="table-wrap"><table>
+      <tr><th>Route</th><th>Does</th><th>Answers</th></tr>
+      <tr><td><code>POST /complaints</code></td><td>Stores complaintId, userName, issue; status starts as <code>Pending</code></td><td>201 + the complaint</td></tr>
+      <tr><td><code>PUT /complaints/:complaintId</code></td><td>Sets status to the <code>status</code> in the body</td><td>200, or 404 if no such complaint</td></tr>
+      <tr><td><code>GET /complaints/pending</code></td><td>Complaints whose status is <code>Pending</code></td><td>JSON array</td></tr>
+      <tr><td><code>GET /complaints</code></td><td>All complaints (extra, handy for checking)</td><td>JSON array</td></tr>
+    </table></div>
+<div class="code"><div class="code-head"><span class="code-name">Q1_complaints/server.js</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">// Part B Q1: Complaint Management API  (Node.js + Express + MongoDB)</span>
+<span class="c">// Each complaint: complaintId, userName, issue, status</span>
+
+<span class="c">// ---------- 1. load the tools ----------</span>
+const express = require('express');
+const { MongoClient } = require('mongodb');
+const path = require('path');
+
+<span class="c">// ---------- 2. create the app and choose the port ----------</span>
+const app = express();
+const port = Number(process.env.HOSTABLE_PORT_1) || 3000;
+
+<span class="c">// ---------- 3. middleware: read form data + JSON into req.body, serve public/ folder ----------</span>
+app.use(express.urlencoded({ extended: false }));
+app.use(express.json());
+app.use(express.static(path.join(__dirname, 'public')));   <span class="c">// public/index.html shows at /</span>
+
+<span class="c">// ---------- 4. connect to MongoDB and pick the collection ----------</span>
+const client = new MongoClient(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/labdb');
+const complaints = client.db().collection('complaints');
+
+<span class="c">// ---------- 5. routes ----------</span>
+
+<span class="c">// POST /complaints  -&gt; submit a new complaint (status starts as "Pending")</span>
+app.post('/complaints', async (req, res) =&gt; {
+  const complaint = {
+    complaintId: req.body.complaintId,
+    userName: req.body.userName,
+    issue: req.body.issue,
+    status: req.body.status || 'Pending'
+  };
+  await complaints.insertOne(complaint);
+  res.status(201).json(complaint);
+});
+
+<span class="c">// PUT /complaints/:complaintId  -&gt; update the status ("In Progress", "Resolved")</span>
+app.put('/complaints/:complaintId', async (req, res) =&gt; {
+  const id = req.params.complaintId;          <span class="c">// from the URL</span>
+  const newStatus = req.body.status;          <span class="c">// from the body</span>
+
+  const result = await complaints.updateOne(
+    { complaintId: id },                      <span class="c">// which document</span>
+    { $set: { status: newStatus } }           <span class="c">// what to change</span>
+  );
+
+  if (result.matchedCount === 0) {
+    return res.status(404).json({ error: 'Complaint not found' });
+  }
+  res.json({ complaintId: id, status: newStatus });
+});
+
+<span class="c">// GET /complaints/pending  -&gt; only complaints whose status is "Pending"</span>
+app.get('/complaints/pending', async (req, res) =&gt; {
+  const pending = await complaints.find({ status: 'Pending' }).toArray();
+  res.json(pending);
+});
+
+<span class="c">// GET /complaints  -&gt; every complaint (handy for checking)</span>
+app.get('/complaints', async (req, res) =&gt; {
+  const all = await complaints.find({}).toArray();
+  res.json(all);
+});
+
+<span class="c">// ---------- 6. start the server ----------</span>
+app.listen(port, () =&gt; {
+  console.log('Server listening on port ' + port);
+});</code></pre></div>
+<div class="code"><div class="code-head"><span class="code-name">Q1_complaints/public/index.html</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Complaint Management&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Complaint Management&lt;/h1&gt;
+
+  &lt;h2&gt;Submit a complaint&lt;/h2&gt;
+  &lt;form method="post" action="/complaints"&gt;
+    Complaint ID: &lt;input type="text" name="complaintId" required&gt;&lt;br&gt;&lt;br&gt;
+    User Name:    &lt;input type="text" name="userName" required&gt;&lt;br&gt;&lt;br&gt;
+    Issue:        &lt;input type="text" name="issue" required&gt;&lt;br&gt;&lt;br&gt;
+    &lt;button type="submit"&gt;Submit Complaint&lt;/button&gt;
+  &lt;/form&gt;
+
+  &lt;h2&gt;Update status (sends a PUT request)&lt;/h2&gt;
+  Complaint ID: &lt;input type="text" id="updId"&gt;
+  &lt;select id="updStatus"&gt;
+    &lt;option&gt;In Progress&lt;/option&gt;
+    &lt;option&gt;Resolved&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;button type="button" onclick="updateStatus()"&gt;Update&lt;/button&gt;
+  &lt;p id="msg"&gt;&lt;/p&gt;
+
+  &lt;p&gt;
+    &lt;a href="/complaints/pending"&gt;Show pending complaints&lt;/a&gt; |
+    &lt;a href="/complaints"&gt;Show all complaints&lt;/a&gt;
+  &lt;/p&gt;
+
+  &lt;script&gt;
+    <span class="c">// HTML forms can only send GET/POST, so we use fetch() to send PUT</span>
+    async function updateStatus() {
+      const id = document.getElementById('updId').value;
+      const status = document.getElementById('updStatus').value;
+      const response = await fetch('/complaints/' + id, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: status })
+      });
+      document.getElementById('msg').textContent = await response.text();
+    }
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+    <details>
+      <summary>What's different from the skeleton</summary>
+      <ul>
+        <li><code>status: req.body.status || 'Pending'</code>: the form has no status box, so <code>req.body.status</code> is <code>undefined</code> and <code>||</code> uses <code>'Pending'</code>.</li>
+        <li>The PUT route takes the ID from the path (<code>req.params.complaintId</code>) and the new status from the body (<code>req.body.status</code>).</li>
+        <li><code>result.matchedCount === 0</code>: no complaint had that ID, so answer 404.</li>
+        <li>"Pending" complaints: <code>find({ status: 'Pending' })</code>. You could also say "not resolved yet": <code>find({ status: { $ne: 'Resolved' } })</code>. Follow whatever the Brief says.</li>
+        <li>The page's Update button uses <code>fetch</code> with <code>method: 'PUT'</code>, because forms can't send PUT.</li>
+      </ul>
+    </details>
+    <p><span class="label">Try it:</span> submit two complaints → open <code>/complaints/pending</code> (both listed) → use the Update box to set one to Resolved → refresh <code>/complaints/pending</code> (only one left).</p>
+  </article>
+
+  <!-- ---------------- B2 -->
+  <article class="q" id="b2">
+    <h3>Q2 · Students and unpaid exam fees</h3>
+    <div class="ask"><b>Question:</b> Write a Node.js application using Express and MongoDB with the following functionality: accept student details via a web form: Student_name, USN, Semester, and Exam_fee. Store the submitted data in a MongoDB collection. Implement a feature to delete all students from the database who have not paid the exam fee (Exam_fee = 0 or null).</div>
+    <div class="table-wrap"><table>
+      <tr><th>Route</th><th>Does</th><th>Answers</th></tr>
+      <tr><td><code>POST /students</code></td><td>Stores the student; Semester and Exam_fee as numbers; an empty fee becomes <code>null</code></td><td>201 + the student</td></tr>
+      <tr><td><code>GET /students</code></td><td>All students</td><td>JSON array</td></tr>
+      <tr><td><code>DELETE /students/unpaid</code></td><td>Deletes every student with Exam_fee 0 or null</td><td><code>{ deletedCount }</code></td></tr>
+      <tr><td><code>POST /students/delete-unpaid</code></td><td>The same, for the button on the page</td><td><code>{ deletedCount }</code></td></tr>
+    </table></div>
+<div class="code"><div class="code-head"><span class="code-name">Q2_students_fee/server.js</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">// Part B Q2: Students + exam fee  (Node.js + Express + MongoDB)</span>
+<span class="c">// Fields (exactly as in the question): Student_name, USN, Semester, Exam_fee</span>
+
+const express = require('express');
+const { MongoClient } = require('mongodb');
+const path = require('path');
+
+const app = express();
+const port = Number(process.env.HOSTABLE_PORT_1) || 3000;
+
+app.use(express.urlencoded({ extended: false }));
+app.use(express.json());
+app.use(express.static(path.join(__dirname, 'public')));
+
+const client = new MongoClient(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/labdb');
+const students = client.db().collection('students');
+
+<span class="c">// POST /students  -&gt; store one student sent by the web form</span>
+app.post('/students', async (req, res) =&gt; {
+  const student = {
+    Student_name: req.body.Student_name,
+    USN: req.body.USN,
+    Semester: Number(req.body.Semester),
+    <span class="c">// empty fee box -&gt; null (means NOT paid). Otherwise turn the text into a number.</span>
+    Exam_fee: req.body.Exam_fee ? Number(req.body.Exam_fee) : null
+  };
+  await students.insertOne(student);
+  res.status(201).json(student);
+});
+
+<span class="c">// GET /students  -&gt; every student</span>
+app.get('/students', async (req, res) =&gt; {
+  const all = await students.find({}).toArray();
+  res.json(all);
+});
+
+<span class="c">// delete every student who has NOT paid: Exam_fee is 0 or null</span>
+<span class="c">// ($in: [0, null] means "Exam_fee is 0 OR null"; null also matches a missing Exam_fee)</span>
+async function deleteUnpaid(req, res) {
+  const result = await students.deleteMany({ Exam_fee: { $in: [0, null] } });
+  res.json({ deletedCount: result.deletedCount });
+}
+app.delete('/students/unpaid', deleteUnpaid);          <span class="c">// proper REST way (curl / fetch)</span>
+app.post('/students/delete-unpaid', deleteUnpaid);     <span class="c">// same thing, for the button on the page</span>
+
+app.listen(port, () =&gt; {
+  console.log('Server listening on port ' + port);
+});</code></pre></div>
+<div class="code"><div class="code-head"><span class="code-name">Q2_students_fee/public/index.html</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Student Exam Fee&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Student Details&lt;/h1&gt;
+
+  &lt;form method="post" action="/students"&gt;
+    Student Name: &lt;input type="text"   name="Student_name" required&gt;&lt;br&gt;&lt;br&gt;
+    USN:          &lt;input type="text"   name="USN" required&gt;&lt;br&gt;&lt;br&gt;
+    Semester:     &lt;input type="number" name="Semester" required&gt;&lt;br&gt;&lt;br&gt;
+    Exam Fee:     &lt;input type="number" name="Exam_fee"&gt; (leave empty or 0 if not paid)&lt;br&gt;&lt;br&gt;
+    &lt;button type="submit"&gt;Save Student&lt;/button&gt;
+  &lt;/form&gt;
+
+  &lt;h2&gt;Remove students who have not paid&lt;/h2&gt;
+  &lt;form method="post" action="/students/delete-unpaid"&gt;
+    &lt;button type="submit"&gt;Delete all unpaid students&lt;/button&gt;
+  &lt;/form&gt;
+
+  &lt;p&gt;&lt;a href="/students"&gt;Show all students&lt;/a&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+    <details>
+      <summary>What's different from the skeleton</summary>
+      <ul>
+        <li>Field names are used exactly as the question writes them: <code>Student_name</code>, <code>USN</code>, <code>Semester</code>, <code>Exam_fee</code>, capitals and underscores included.</li>
+        <li><code>req.body.Exam_fee ? Number(req.body.Exam_fee) : null</code>: "if a fee was typed, make it a number, otherwise store null". (<code>condition ? a : b</code> is a one-line if/else.)</li>
+        <li><code>deleteMany({ Exam_fee: { $in: [0, null] } })</code>: <code>$in</code> means "is any of these". In MongoDB, <code>null</code> also matches a document with no Exam_fee at all.</li>
+        <li>One function, <code>deleteUnpaid</code>, is used by two routes: the proper <code>DELETE</code> one, and a <code>POST</code> one because a form button can't send DELETE.</li>
+      </ul>
+    </details>
+    <p><span class="label">Try it:</span> add three students with fees 1500, 0 and empty → <code>/students</code> shows three → click <b>Delete all unpaid students</b> → <code>/students</code> shows only the one who paid.</p>
+  </article>
+
+  <!-- ---------------- B3 -->
+  <article class="q" id="b3">
+    <h3>Q3 · Internship Tracking System</h3>
+    <div class="ask"><b>Question:</b> Build an Internship Tracking System using Node.js, Express, and MongoDB. Create a MongoDB collection to store internship details with fields Student_ID, Name, Company, Duration, and Status. Accept internship data through a web form and store it in the database. Implement a GET route to display all students interning at "Infosys". Implement a PUT route to update the status when a student's internship is marked as completed.</div>
+    <div class="table-wrap"><table>
+      <tr><th>Route</th><th>Does</th><th>Answers</th></tr>
+      <tr><td><code>POST /internships</code></td><td>Stores the internship; Status starts as <code>Ongoing</code></td><td>201 + the internship</td></tr>
+      <tr><td><code>GET /internships</code></td><td>All internships</td><td>JSON array</td></tr>
+      <tr><td><code>GET /internships/infosys</code></td><td>Only <code>Company: 'Infosys'</code></td><td>JSON array</td></tr>
+      <tr><td><code>PUT /internships/:Student_ID</code></td><td>Sets Status to <code>Completed</code></td><td>200, or 404 if unknown</td></tr>
+    </table></div>
+<div class="code"><div class="code-head"><span class="code-name">Q3_internships/server.js</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">// Part B Q3: Internship Tracking System  (Node.js + Express + MongoDB)</span>
+<span class="c">// Fields (exactly as in the question): Student_ID, Name, Company, Duration, Status</span>
+
+const express = require('express');
+const { MongoClient } = require('mongodb');
+const path = require('path');
+
+const app = express();
+const port = Number(process.env.HOSTABLE_PORT_1) || 3000;
+
+app.use(express.urlencoded({ extended: false }));
+app.use(express.json());
+app.use(express.static(path.join(__dirname, 'public')));
+
+const client = new MongoClient(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/labdb');
+const internships = client.db().collection('internships');
+
+<span class="c">// POST /internships  -&gt; store one internship from the web form</span>
+app.post('/internships', async (req, res) =&gt; {
+  const internship = {
+    Student_ID: req.body.Student_ID,
+    Name: req.body.Name,
+    Company: req.body.Company,
+    Duration: req.body.Duration,
+    Status: req.body.Status || 'Ongoing'       <span class="c">// new internships start as "Ongoing"</span>
+  };
+  await internships.insertOne(internship);
+  res.status(201).json(internship);
+});
+
+<span class="c">// GET /internships  -&gt; every internship</span>
+app.get('/internships', async (req, res) =&gt; {
+  const all = await internships.find({}).toArray();
+  res.json(all);
+});
+
+<span class="c">// GET /internships/infosys  -&gt; only students interning at "Infosys"</span>
+app.get('/internships/infosys', async (req, res) =&gt; {
+  const list = await internships.find({ Company: 'Infosys' }).toArray();
+  res.json(list);
+});
+
+<span class="c">// PUT /internships/:Student_ID  -&gt; mark that student's internship as Completed</span>
+app.put('/internships/:Student_ID', async (req, res) =&gt; {
+  const id = req.params.Student_ID;
+  const result = await internships.updateOne(
+    { Student_ID: id },
+    { $set: { Status: 'Completed' } }
+  );
+  if (result.matchedCount === 0) {
+    return res.status(404).json({ error: 'Internship not found' });
+  }
+  res.json({ Student_ID: id, Status: 'Completed' });
+});
+
+app.listen(port, () =&gt; {
+  console.log('Server listening on port ' + port);
+});</code></pre></div>
+<div class="code"><div class="code-head"><span class="code-name">Q3_internships/public/index.html</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Internship Tracking&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Internship Tracking System&lt;/h1&gt;
+
+  &lt;form method="post" action="/internships"&gt;
+    Student ID: &lt;input type="text" name="Student_ID" required&gt;&lt;br&gt;&lt;br&gt;
+    Name:       &lt;input type="text" name="Name" required&gt;&lt;br&gt;&lt;br&gt;
+    Company:    &lt;input type="text" name="Company" required&gt;&lt;br&gt;&lt;br&gt;
+    Duration:   &lt;input type="text" name="Duration" placeholder="e.g. 6 months" required&gt;&lt;br&gt;&lt;br&gt;
+    &lt;button type="submit"&gt;Save Internship&lt;/button&gt;
+  &lt;/form&gt;
+
+  &lt;h2&gt;Mark internship as completed (sends a PUT request)&lt;/h2&gt;
+  Student ID: &lt;input type="text" id="doneId"&gt;
+  &lt;button type="button" onclick="markCompleted()"&gt;Mark Completed&lt;/button&gt;
+  &lt;p id="msg"&gt;&lt;/p&gt;
+
+  &lt;p&gt;
+    &lt;a href="/internships/infosys"&gt;Students at Infosys&lt;/a&gt; |
+    &lt;a href="/internships"&gt;All internships&lt;/a&gt;
+  &lt;/p&gt;
+
+  &lt;script&gt;
+    async function markCompleted() {
+      const id = document.getElementById('doneId').value;
+      const response = await fetch('/internships/' + id, { method: 'PUT' });
+      document.getElementById('msg').textContent = await response.text();
+    }
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+    <details>
+      <summary>What's different from the skeleton</summary>
+      <ul>
+        <li>The PUT route needs no body: "mark as completed" always sets <code>Status</code> to <code>'Completed'</code>.</li>
+        <li><code>find({ Company: 'Infosys' })</code> matches exactly <code>Infosys</code>. To also match <code>infosys</code> or <code>INFOSYS</code>, use a pattern: <code>find({ Company: /^infosys$/i })</code> (<code>i</code> = ignore case).</li>
+        <li>Duration is free text ("6 months"), so it stays text.</li>
+      </ul>
+    </details>
+    <p><span class="label">Try it:</span> add one Infosys and one TCS internship → <code>/internships/infosys</code> shows only Infosys → type the Infosys Student_ID in the Mark Completed box → <code>/internships</code> shows <code>"Status":"Completed"</code> for that student only.</p>
+  </article>
+
+  <!-- ---------------- B4 -->
+  <article class="q" id="b4">
+    <h3>Q4 · Hospital beds</h3>
+    <div class="ask"><b>Question:</b> Develop a Node.js application using Express and MongoDB to manage hospital data. Accept and store hospital details (Hospital_ID, Name, Location, Total_Beds, and Occupied_Beds) using a web form. Store this information in a MongoDB collection. Implement a GET route to display all hospitals where available beds (Total_Beds − Occupied_Beds) are less than 10. Implement a POST route to admit a patient, which will increment the Occupied_Beds count for the specified hospital.</div>
+    <div class="table-wrap"><table>
+      <tr><th>Route</th><th>Does</th><th>Answers</th></tr>
+      <tr><td><code>POST /hospitals</code></td><td>Stores the hospital; both bed counts as numbers</td><td>201 + the hospital</td></tr>
+      <tr><td><code>GET /hospitals</code></td><td>All hospitals</td><td>JSON array</td></tr>
+      <tr><td><code>GET /hospitals/low-beds</code></td><td>Hospitals where Total_Beds − Occupied_Beds &lt; 10</td><td>JSON array</td></tr>
+      <tr><td><code>POST /admit</code></td><td>Hospital_ID in the body; Occupied_Beds goes up by 1</td><td>200; 404 unknown hospital; 400 if full</td></tr>
+    </table></div>
+<div class="code"><div class="code-head"><span class="code-name">Q4_hospitals/server.js</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">// Part B Q4: Hospital beds  (Node.js + Express + MongoDB)</span>
+<span class="c">// Fields (exactly as in the question): Hospital_ID, Name, Location, Total_Beds, Occupied_Beds</span>
+
+const express = require('express');
+const { MongoClient } = require('mongodb');
+const path = require('path');
+
+const app = express();
+const port = Number(process.env.HOSTABLE_PORT_1) || 3000;
+
+app.use(express.urlencoded({ extended: false }));
+app.use(express.json());
+app.use(express.static(path.join(__dirname, 'public')));
+
+const client = new MongoClient(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/labdb');
+const hospitals = client.db().collection('hospitals');
+
+<span class="c">// POST /hospitals  -&gt; store one hospital from the web form (bed counts as numbers)</span>
+app.post('/hospitals', async (req, res) =&gt; {
+  const hospital = {
+    Hospital_ID: req.body.Hospital_ID,
+    Name: req.body.Name,
+    Location: req.body.Location,
+    Total_Beds: Number(req.body.Total_Beds),
+    Occupied_Beds: Number(req.body.Occupied_Beds)
+  };
+  await hospitals.insertOne(hospital);
+  res.status(201).json(hospital);
+});
+
+<span class="c">// GET /hospitals  -&gt; every hospital</span>
+app.get('/hospitals', async (req, res) =&gt; {
+  const all = await hospitals.find({}).toArray();
+  res.json(all);
+});
+
+<span class="c">// GET /hospitals/low-beds  -&gt; hospitals where available beds (Total - Occupied) &lt; 10</span>
+app.get('/hospitals/low-beds', async (req, res) =&gt; {
+  const all = await hospitals.find({}).toArray();
+  const low = all.filter(function (h) {
+    return h.Total_Beds - h.Occupied_Beds &lt; 10;
+  });
+  res.json(low);
+});
+
+<span class="c">// POST /admit  -&gt; admit a patient: Occupied_Beds goes up by 1 for that hospital</span>
+app.post('/admit', async (req, res) =&gt; {
+  const id = req.body.Hospital_ID;
+  const hospital = await hospitals.findOne({ Hospital_ID: id });
+
+  if (!hospital) {
+    return res.status(404).json({ error: 'Hospital not found' });
+  }
+  if (hospital.Occupied_Beds &gt;= hospital.Total_Beds) {
+    return res.status(400).json({ error: 'No beds available' });
+  }
+
+  await hospitals.updateOne({ Hospital_ID: id }, { $inc: { Occupied_Beds: 1 } });   <span class="c">// $inc = add</span>
+  res.json({ Hospital_ID: id, Occupied_Beds: hospital.Occupied_Beds + 1 });
+});
+
+app.listen(port, () =&gt; {
+  console.log('Server listening on port ' + port);
+});</code></pre></div>
+<div class="code"><div class="code-head"><span class="code-name">Q4_hospitals/public/index.html</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Hospital Beds&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hospital Data&lt;/h1&gt;
+
+  &lt;form method="post" action="/hospitals"&gt;
+    Hospital ID:   &lt;input type="text"   name="Hospital_ID" required&gt;&lt;br&gt;&lt;br&gt;
+    Name:          &lt;input type="text"   name="Name" required&gt;&lt;br&gt;&lt;br&gt;
+    Location:      &lt;input type="text"   name="Location" required&gt;&lt;br&gt;&lt;br&gt;
+    Total Beds:    &lt;input type="number" name="Total_Beds" required&gt;&lt;br&gt;&lt;br&gt;
+    Occupied Beds: &lt;input type="number" name="Occupied_Beds" required&gt;&lt;br&gt;&lt;br&gt;
+    &lt;button type="submit"&gt;Save Hospital&lt;/button&gt;
+  &lt;/form&gt;
+
+  &lt;h2&gt;Admit a patient&lt;/h2&gt;
+  &lt;form method="post" action="/admit"&gt;
+    Hospital ID: &lt;input type="text" name="Hospital_ID" required&gt;
+    &lt;button type="submit"&gt;Admit Patient&lt;/button&gt;
+  &lt;/form&gt;
+
+  &lt;p&gt;
+    &lt;a href="/hospitals/low-beds"&gt;Hospitals with fewer than 10 free beds&lt;/a&gt; |
+    &lt;a href="/hospitals"&gt;All hospitals&lt;/a&gt;
+  &lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+    <details>
+      <summary>What's different from the skeleton</summary>
+      <ul>
+        <li><b>Available beds is not stored</b>, it's a difference of two fields. The simple way: get all hospitals, then keep the ones where <code>h.Total_Beds - h.Occupied_Beds &lt; 10</code> using JavaScript's <code>.filter</code>. A hospital with exactly 10 free beds is not included (10 is not less than 10).</li>
+        <li>For the curious, MongoDB can do the subtraction itself: <code>find({ $expr: { $lt: [ { $subtract: ['$Total_Beds', '$Occupied_Beds'] }, 10 ] } })</code>. Not needed.</li>
+        <li><code>POST /admit</code> reads <code>Hospital_ID</code> from the <b>body</b> (the form), not the path.</li>
+        <li><code>findOne</code> first, so we can answer 404 (no such hospital) or 400 (no free bed) before changing anything.</li>
+        <li><code>{ $inc: { Occupied_Beds: 1 } }</code>: <code>$inc</code> adds to a number in the database.</li>
+        <li>This only works if the bed counts were stored as <b>numbers</b>. That's why the POST route uses <code>Number(...)</code>.</li>
+      </ul>
+    </details>
+    <p><span class="label">Try it:</span> add a hospital with 50 total, 45 occupied, and one with 100 total, 20 occupied → <code>/hospitals/low-beds</code> shows only the first → admit a patient to the second → <code>/hospitals</code> shows 21 occupied.</p>
+  </article>
+</section>
+
+
+<!-- ===================================================== DRILLS -->
+<section id="drills">
+  <h2>Drills: practise the "similar" questions</h2>
+  <p class="sub">The exam's subject will be new. These are written like Briefs, so you practise turning a new question into code. Try each one before opening the answer.</p>
+
+  <h3>Kit answer: Day Number to Day Name</h3>
+  <p>The kit's <code>index.html</code> is given (boxes <code>dayNumber</code>, <code>dayName</code>, button <code>convertBtn</code>). The Brief asks for <code>createDayConverter()</code> that keeps the day names inside and returns the converter. Rules: 1 to 7 gives the name, anything else or non-numbers give <code>Bad Number</code>, decimals from 1 to 7 are cut (6.9 → Saturday), and 7.5 is above 7 so it's Bad Number.</p>
+  <details>
+    <summary>Show the answer (passes 6 of 6 visible and 2 of 2 hidden)</summary>
+<div class="code"><div class="code-head"><span class="code-name">Day Number kit/script.js</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">// createDayConverter keeps the list of days PRIVATE inside it (closure)</span>
+function createDayConverter() {
+  var days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+  <span class="c">// this inner function is returned; it can still see "days" later</span>
+  return function (typed) {
+    var text = String(typed).trim();        <span class="c">// what the user typed, spaces removed</span>
+    if (text === "") {
+      return "Bad Number";                  <span class="c">// empty box</span>
+    }
+    var num = Number(text);                 <span class="c">// "4" -&gt; 4, "abc" -&gt; NaN</span>
+    if (isNaN(num) || num &lt; 1 || num &gt; 7) {
+      return "Bad Number";                  <span class="c">// not a number, or out of range</span>
+    }
+    num = Math.trunc(num);                  <span class="c">// 6.9 -&gt; 6 (cut off decimal part)</span>
+    return days[num - 1];                   <span class="c">// arrays start at 0, so day 1 is days[0]</span>
+  };
+}
+
+var convert = createDayConverter();         <span class="c">// convert is now the inner function</span>
+
+document.getElementById("convertBtn").onclick = function () {
+  var typed = document.getElementById("dayNumber").value;
+  document.getElementById("dayName").value = convert(typed);
+};</code></pre></div>
+    <p>It's Q2 with seven names and <code>num &gt; 7</code>. Notice it uses <code>var</code>, which works the same as <code>let</code> here.</p>
+  </details>
+
+  <h3>Kit answer: Inventory Low Stock Tracker</h3>
+  <p>Fields <code>itemId</code>, <code>name</code>, <code>price</code> (number), <code>quantity</code> (number). Routes: the form at <code>/</code> posting to <code>/items</code>; <code>POST /items</code>; <code>GET /items</code>; <code>GET /items/low-stock</code> (quantity less than 10; exactly 10 is not low); <code>DELETE /items/:itemId</code>.</p>
+  <details>
+    <summary>Show the answer (passes 5 of 5 visible and 2 of 2 hidden)</summary>
+<div class="code"><div class="code-head"><span class="code-name">Inventory kit/server.js</span><button class="copy" type="button">Copy</button></div><pre><code>const express = require('express');
+const { MongoClient } = require('mongodb');
+const path = require('path');
+
+const app = express();
+const port = Number(process.env.HOSTABLE_PORT_1) || 3000;
+
+app.use(express.urlencoded({ extended: false }));   <span class="c">// form data  -&gt; req.body</span>
+app.use(express.json());                            <span class="c">// JSON data  -&gt; req.body</span>
+app.use(express.static(path.join(__dirname, 'public')));  <span class="c">// serves public/index.html at /</span>
+
+<span class="c">// connect to MongoDB (the lab gives the address in MONGODB_URI)</span>
+const client = new MongoClient(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/labdb');
+const items = client.db().collection('items');
+
+<span class="c">// POST /items  -&gt; save one item from the form</span>
+app.post('/items', async (req, res) =&gt; {
+  const item = {
+    itemId: req.body.itemId,
+    name: req.body.name,
+    price: Number(req.body.price),        <span class="c">// form sends text, store a number</span>
+    quantity: Number(req.body.quantity)
+  };
+  await items.insertOne(item);
+  res.status(201).json(item);
+});
+
+<span class="c">// GET /items  -&gt; every item as a JSON array</span>
+app.get('/items', async (req, res) =&gt; {
+  const all = await items.find({}).toArray();
+  res.json(all);
+});
+
+<span class="c">// GET /items/low-stock  -&gt; only items with quantity &lt; 10</span>
+app.get('/items/low-stock', async (req, res) =&gt; {
+  const low = await items.find({ quantity: { $lt: 10 } }).toArray();
+  res.json(low);
+});
+
+<span class="c">// DELETE /items/:itemId  -&gt; remove one item</span>
+app.delete('/items/:itemId', async (req, res) =&gt; {
+  await items.deleteOne({ itemId: req.params.itemId });
+  res.json({ deleted: req.params.itemId });
+});
+
+app.listen(port, () =&gt; {
+  console.log('Server listening on port ' + port);
+});</code></pre></div>
+<div class="code"><div class="code-head"><span class="code-name">Inventory kit/public/index.html</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Inventory Low Stock Tracker&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Inventory Low Stock Tracker&lt;/h1&gt;
+  &lt;form method="post" action="/items"&gt;
+    Item ID:  &lt;input type="text"   name="itemId"&gt;&lt;br&gt;
+    Name:     &lt;input type="text"   name="name"&gt;&lt;br&gt;
+    Price:    &lt;input type="number" name="price" step="any"&gt;&lt;br&gt;
+    Quantity: &lt;input type="number" name="quantity"&gt;&lt;br&gt;
+    &lt;button type="submit"&gt;Save&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+    <p>Compare it with the recipe table: <code>insertOne</code>, <code>find({})</code>, <code>find({ quantity: { $lt: 10 } })</code>, <code>deleteOne</code>. That's the whole exam pattern.</p>
+  </details>
+
+  <h3>Drill A1 · Seat booking with a limit (closures)</h3>
+  <div class="panel">
+    <p><b>Brief.</b> A page is given with a button <code>bookBtn</code> and a box <code>status</code>. Write <code>script.js</code>:</p>
+    <ul>
+      <li>A function <code>createSeatCounter(maxSeats)</code> that keeps the number of booked seats private and returns a function.</li>
+      <li>Each call of the returned function books one seat and returns <code>Seat booked. Seats left: X</code>.</li>
+      <li>When no seats are left it returns <code>Sorry, all seats are booked</code> and books nothing.</li>
+      <li>The page uses a counter with 3 seats; each click writes the message into <code>status</code>.</li>
+    </ul>
+    <p><b>Worked example:</b> click four times → <i>Seats left: 2</i>, <i>Seats left: 1</i>, <i>Seats left: 0</i>, <i>Sorry, all seats are booked</i>.</p>
+  </div>
+  <details>
+    <summary>Show the answer</summary>
+<div class="code"><div class="code-head"><span class="code-name">Drills/A1_seat_booking/index.html</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Drill A1 - Seat Booking with a Limit (Closures)&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Seat Booking (3 seats only)&lt;/h1&gt;
+  &lt;button type="button" id="bookBtn"&gt;Book a Seat&lt;/button&gt;
+  &lt;br&gt;&lt;br&gt;
+  &lt;label for="status"&gt;Status:&lt;/label&gt;
+  &lt;input type="text" id="status" size="40" readonly&gt;
+
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<div class="code"><div class="code-head"><span class="code-name">Drills/A1_seat_booking/script.js</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">// Drill A1: a seat counter with a LIMIT, using a closure.</span>
+<span class="c">// booked is PRIVATE: only the inner function can read or change it.</span>
+
+function createSeatCounter(maxSeats) {
+  let booked = 0;
+
+  return function () {
+    if (booked &lt; maxSeats) {
+      booked = booked + 1;
+      return "Seat booked. Seats left: " + (maxSeats - booked);
+    }
+    return "Sorry, all seats are booked";
+  };
+}
+
+let bookSeat = createSeatCounter(3);    <span class="c">// this hall has 3 seats</span>
+
+document.getElementById("bookBtn").onclick = function () {
+  document.getElementById("status").value = bookSeat();
+};</code></pre></div>
+  </details>
+
+  <h3>Drill A2 · Bank account with a private balance (closures)</h3>
+  <div class="panel">
+    <p><b>Brief.</b> A page is given with a box <code>amount</code>, buttons <code>depositBtn</code> and <code>withdrawBtn</code>, and a box <code>balance</code>. Write <code>script.js</code>:</p>
+    <ul>
+      <li><code>createAccount(openingBalance)</code> keeps the balance private and returns an object with <code>deposit(amount)</code>, <code>withdraw(amount)</code> and <code>getBalance()</code>.</li>
+      <li>An amount that is empty, not a number, zero or negative gives <code>Invalid Amount</code>.</li>
+      <li>Withdrawing more than the balance gives <code>Insufficient Balance</code> and changes nothing.</li>
+      <li>Otherwise both return <code>Balance: X</code>. The page starts the account at 1000.</li>
+    </ul>
+    <p><b>Worked example:</b> deposit 500 → <i>Balance: 1500</i>; withdraw 200 → <i>Balance: 1300</i>; withdraw 5000 → <i>Insufficient Balance</i>; deposit abc → <i>Invalid Amount</i>.</p>
+  </div>
+  <details>
+    <summary>Show the answer</summary>
+<div class="code"><div class="code-head"><span class="code-name">Drills/A2_bank_account/index.html</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Drill A2 - Bank Account (Closures)&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Bank Account (opening balance 1000)&lt;/h1&gt;
+  &lt;label for="amount"&gt;Amount:&lt;/label&gt;
+  &lt;input type="text" id="amount"&gt;
+  &lt;button type="button" id="depositBtn"&gt;Deposit&lt;/button&gt;
+  &lt;button type="button" id="withdrawBtn"&gt;Withdraw&lt;/button&gt;
+  &lt;br&gt;&lt;br&gt;
+  &lt;label for="balance"&gt;Result:&lt;/label&gt;
+  &lt;input type="text" id="balance" size="30" readonly&gt;
+
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<div class="code"><div class="code-head"><span class="code-name">Drills/A2_bank_account/script.js</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">// Drill A2: a bank account whose balance is PRIVATE (closure).</span>
+<span class="c">// createAccount returns an OBJECT holding three inner functions.</span>
+<span class="c">// All three remember the same balance variable.</span>
+
+function createAccount(openingBalance) {
+  let balance = openingBalance;
+
+  function toAmount(typed) {                 <span class="c">// helper: text -&gt; number, or null if invalid</span>
+    let text = String(typed).trim();
+    let amount = Number(text);
+    if (text === "" || isNaN(amount) || amount &lt;= 0) {
+      return null;
+    }
+    return amount;
+  }
+
+  return {
+    deposit: function (typed) {
+      let amount = toAmount(typed);
+      if (amount === null) {
+        return "Invalid Amount";
+      }
+      balance = balance + amount;
+      return "Balance: " + balance;
+    },
+
+    withdraw: function (typed) {
+      let amount = toAmount(typed);
+      if (amount === null) {
+        return "Invalid Amount";
+      }
+      if (amount &gt; balance) {
+        return "Insufficient Balance";
+      }
+      balance = balance - amount;
+      return "Balance: " + balance;
+    },
+
+    getBalance: function () {
+      return balance;
+    }
+  };
+}
+
+let account = createAccount(1000);
+
+document.getElementById("depositBtn").onclick = function () {
+  let typed = document.getElementById("amount").value;
+  document.getElementById("balance").value = account.deposit(typed);
+};
+
+document.getElementById("withdrawBtn").onclick = function () {
+  let typed = document.getElementById("amount").value;
+  document.getElementById("balance").value = account.withdraw(typed);
+};</code></pre></div>
+    <p>This is the same shape as the teacher's salary example (<code>raise</code>, <code>lower</code>, <code>currentAmount</code>) and as Q3: an outer function returns an object of inner functions that share one private variable.</p>
+  </details>
+
+  <h3>Drill B1 · Library books (Express + MongoDB)</h3>
+  <div class="panel">
+    <p><b>Brief.</b> Each book has <code>bookId</code>, <code>title</code>, <code>author</code>, <code>copies</code> (a number). Routes:</p>
+    <ul>
+      <li><code>GET /</code>: a page with a form (<code>method="post"</code>, <code>action="/books"</code>) with one field per book field.</li>
+      <li><code>POST /books</code>: stores the book, <code>copies</code> as a number.</li>
+      <li><code>GET /books</code>: every book as a JSON array.</li>
+      <li><code>GET /books/available</code>: only books with more than 0 copies.</li>
+      <li><code>PUT /books/:bookId/issue</code>: one copy is issued: copies goes down by 1. Unknown book → 404. No copies left → 400.</li>
+      <li><code>DELETE /books/:bookId</code>: removes that book.</li>
+    </ul>
+  </div>
+  <details>
+    <summary>Show the answer (the folder has a check.js: 8 checks)</summary>
+<div class="code"><div class="code-head"><span class="code-name">Drills/B1_library/server.js</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">// Drill B1: Library Books  (Node.js + Express + MongoDB)</span>
+<span class="c">// Fields: bookId, title, author, copies (a number)</span>
+
+const express = require('express');
+const { MongoClient } = require('mongodb');
+const path = require('path');
+
+const app = express();
+const port = Number(process.env.HOSTABLE_PORT_1) || 3000;
+
+app.use(express.urlencoded({ extended: false }));
+app.use(express.json());
+app.use(express.static(path.join(__dirname, 'public')));
+
+const client = new MongoClient(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/labdb');
+const books = client.db().collection('books');
+
+<span class="c">// POST /books  -&gt; store one book from the form (copies as a number)</span>
+app.post('/books', async (req, res) =&gt; {
+  const book = {
+    bookId: req.body.bookId,
+    title: req.body.title,
+    author: req.body.author,
+    copies: Number(req.body.copies)
+  };
+  await books.insertOne(book);
+  res.status(201).json(book);
+});
+
+<span class="c">// GET /books  -&gt; every book</span>
+app.get('/books', async (req, res) =&gt; {
+  const all = await books.find({}).toArray();
+  res.json(all);
+});
+
+<span class="c">// GET /books/available  -&gt; only books with at least one copy ($gt = greater than)</span>
+app.get('/books/available', async (req, res) =&gt; {
+  const list = await books.find({ copies: { $gt: 0 } }).toArray();
+  res.json(list);
+});
+
+<span class="c">// PUT /books/:bookId/issue  -&gt; one copy goes out: copies goes DOWN by 1</span>
+app.put('/books/:bookId/issue', async (req, res) =&gt; {
+  const id = req.params.bookId;
+  const book = await books.findOne({ bookId: id });
+
+  if (!book) {
+    return res.status(404).json({ error: 'Book not found' });
+  }
+  if (book.copies &lt;= 0) {
+    return res.status(400).json({ error: 'No copies left' });
+  }
+
+  await books.updateOne({ bookId: id }, { $inc: { copies: -1 } });   <span class="c">// $inc with -1 = subtract 1</span>
+  res.json({ bookId: id, copies: book.copies - 1 });
+});
+
+<span class="c">// DELETE /books/:bookId  -&gt; remove that one book</span>
+app.delete('/books/:bookId', async (req, res) =&gt; {
+  const result = await books.deleteOne({ bookId: req.params.bookId });
+  if (result.deletedCount === 0) {
+    return res.status(404).json({ error: 'Book not found' });
+  }
+  res.json({ deleted: req.params.bookId });
+});
+
+app.listen(port, () =&gt; {
+  console.log('Server listening on port ' + port);
+});</code></pre></div>
+<div class="code"><div class="code-head"><span class="code-name">Drills/B1_library/public/index.html</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Library Books&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Library Books&lt;/h1&gt;
+
+  &lt;form method="post" action="/books"&gt;
+    Book ID: &lt;input type="text"   name="bookId" required&gt;&lt;br&gt;&lt;br&gt;
+    Title:   &lt;input type="text"   name="title" required&gt;&lt;br&gt;&lt;br&gt;
+    Author:  &lt;input type="text"   name="author" required&gt;&lt;br&gt;&lt;br&gt;
+    Copies:  &lt;input type="number" name="copies" required&gt;&lt;br&gt;&lt;br&gt;
+    &lt;button type="submit"&gt;Save Book&lt;/button&gt;
+  &lt;/form&gt;
+
+  &lt;p&gt;
+    &lt;a href="/books/available"&gt;Books with copies available&lt;/a&gt; |
+    &lt;a href="/books"&gt;All books&lt;/a&gt;
+  &lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+    <p>New pieces: <code>$gt</code> (greater than), <code>$inc</code> with <code>-1</code> to subtract, and a route path with a word after the ID (<code>/books/:bookId/issue</code>). Run it with the kit trick, then <code>node check.js</code>.</p>
+  </details>
+</section>
+
+<!-- ===================================================== EXAM DAY -->
+<section id="exam">
+  <h2>Exam day, step by step</h2>
+  <p class="sub">Based on the practice Briefs and the video. The real screen may look a bit different; the steps are the same.</p>
+
+  <h3>What the exam workspace has (from the Brief)</h3>
+  <ul>
+    <li>A <b>Brief</b> with an overview, acceptance criteria, a box called <b>Names your work must use</b>, and <b>worked examples</b>.</li>
+    <li>The files you fill in (<code>script.js</code>, or <code>server.js</code> + <code>public/index.html</code>), and files that are given. The Brief says which.</li>
+    <li>A <b>Terminal</b> tab, and a <b>Tests</b> panel that runs the checks. There's also <b>Reset lab data</b> there, which empties your database back to how it started.</li>
+    <li>A file <code>.env</code> with your <code>MONGODB_URI</code>. Your code reads it through <code>process.env.MONGODB_URI</code>; don't copy the value into your code.</li>
+  </ul>
+
+  <h3>The steps</h3>
+  <ol>
+    <li><b>Read the whole Brief once</b> without typing anything.</li>
+    <li><b>Write the names on paper:</b> IDs, function names, routes, field names, exact output texts (<code>Bad Number</code>, <code>Ticket booked. Total tickets: X</code>). Copy capitals and underscores exactly.</li>
+    <li><b>Open the starter files</b> and read the <code>TODO</code> comments: they're your to-do list. Don't change files the Brief calls "given".</li>
+    <li><b>Closures page:</b> write the outer function with the private list or variable, return the inner function, then the button's <code>onclick</code> that reads the input box and writes the answer box. Run the tests.</li>
+    <li><b>Express app:</b> the starter has the <code>require</code> lines, port and middleware. Add the two <code>MongoClient</code> lines, then <b>one route at a time</b>, running the tests after each. Add the form in <code>public/index.html</code>: <code>method="post"</code>, the right <code>action</code>, and one input per field with the exact <code>name</code>.</li>
+    <li><b>Read every FAIL.</b> It says what was sent, what was expected and what came back.</li>
+    <li><b>Think about the hidden cases</b> once the visible ones pass: the exact boundary (10 is not less than 10; 7.5 is more than 7), an empty box, text instead of a number, an ID that doesn't exist, numbers stored as numbers.</li>
+    <li><b>Stuck on one check for more than 10 minutes?</b> Move on, get the others passing, come back later. Every passing case counts.</li>
+    <li><b>Last 10 minutes:</b> save everything and run all the tests one final time.</li>
+  </ol>
+
+  <div class="trap">
+    <p class="trap-title">Never do these</p>
+    <ul>
+      <li>Type a port number of your own, like <code>app.listen(3000)</code>. Use <code>process.env.HOSTABLE_PORT_1</code>.</li>
+      <li>Give <code>client.db()</code> a name. Leave the brackets empty.</li>
+      <li>Rename <code>server.js</code> or <code>script.js</code>, or edit <code>start.sh</code> and <code>setup.sh</code>.</li>
+      <li>Use the callback style from the slides (<code>MongoClient.connect(url, function (err, db) ...)</code>).</li>
+      <li>Forget to save before running tests. In VS Code, a dot on the file's tab means unsaved.</li>
+    </ul>
+  </div>
+
+  <h3>If it's the old paper format instead</h3>
+  <p>Write the program on the answer sheet first: the code from this page, neatly, with a comment or two. Then type it, run it, show the output to the examiner, and be ready for the <a href="#viva">viva</a>. The short versions in the <a href="#cheat">cheat sheet</a> are what to write.</p>
+
+  <h3>Before you leave home</h3>
+  <ul>
+    <li>Hall ticket and ID card, a pen, water.</li>
+    <li>If you use your own laptop: charged, charger packed, Node.js and VS Code working, kits extracted.</li>
+    <li>Eat something. Your brain runs on it.</li>
+  </ul>
+</section>
+
+<!-- ===================================================== CHEAT SHEET -->
+<section id="cheat">
+  <h2>Cheat sheet</h2>
+  <p class="sub">The few patterns that answer almost everything. Read it twice before the exam.</p>
+
+<div class="code"><div class="code-head"><span class="code-name">closure converter (Q2, Day Number kit)</span><button class="copy" type="button">Copy</button></div><pre><code>function createConverter() {
+  let names = ["January", "February", "March"];      <span class="c">// the private list</span>
+  return function (typed) {
+    let text = String(typed).trim();
+    if (text === "") return "Bad Number";
+    let num = Number(text);
+    if (isNaN(num) || num &lt; 1 || num &gt; names.length) return "Bad Number";
+    num = Math.trunc(num);
+    return names[num - 1];
+  };
+}
+let convert = createConverter();
+document.getElementById("convertBtn").onclick = function () {
+  let typed = document.getElementById("inputBox").value;
+  document.getElementById("outputBox").value = convert(typed);
+};</code></pre></div>
+
+<div class="code"><div class="code-head"><span class="code-name">closure counter (Q10)</span><button class="copy" type="button">Copy</button></div><pre><code>function ticketCounter() {
+  let tickets = 0;
+  function bookTicket() {
+    tickets = tickets + 1;
+    console.log("Ticket booked. Total tickets: " + tickets);
+  }
+  return bookTicket;              <span class="c">// no brackets!</span>
+}
+let book = ticketCounter();       <span class="c">// call the outer function ONCE</span>
+book(); book(); book();           <span class="c">// 1, 2, 3</span></code></pre></div>
+
+<div class="code"><div class="code-head"><span class="code-name">closure object (Q3, Drill A2)</span><button class="copy" type="button">Copy</button></div><pre><code>function createThing(secret) {
+  return {
+    getIt: function () { return secret; },
+    change: function (amount) { secret = secret + amount; }
+  };
+}</code></pre></div>
+
+<div class="code"><div class="code-head"><span class="code-name">Express + MongoDB (Part B)</span><button class="copy" type="button">Copy</button></div><pre><code>const client = new MongoClient(process.env.MONGODB_URI);
+const items = client.db().collection('items');
+
+app.post('/items', async (req, res) =&gt; {
+  const item = { itemId: req.body.itemId, price: Number(req.body.price) };
+  await items.insertOne(item);
+  res.status(201).json(item);
+});
+app.get('/items', async (req, res) =&gt; {
+  res.json(await items.find({}).toArray());
+});
+app.get('/items/low-stock', async (req, res) =&gt; {
+  res.json(await items.find({ quantity: { $lt: 10 } }).toArray());
+});
+app.put('/items/:itemId', async (req, res) =&gt; {
+  await items.updateOne({ itemId: req.params.itemId }, { $set: { price: Number(req.body.price) } });
+  res.json({ updated: req.params.itemId });
+});
+app.delete('/items/:itemId', async (req, res) =&gt; {
+  await items.deleteOne({ itemId: req.params.itemId });
+  res.json({ deleted: req.params.itemId });
+});</code></pre></div>
+
+<div class="code"><div class="code-head"><span class="code-name">the form (public/index.html)</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;form method="post" action="/items"&gt;
+  Item ID:  &lt;input type="text"   name="itemId"&gt;&lt;br&gt;
+  Price:    &lt;input type="number" name="price" step="any"&gt;&lt;br&gt;
+  &lt;button type="submit"&gt;Save&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+
+  <div class="table-wrap"><table>
+    <tr><th>MongoDB words</th><th>Meaning</th></tr>
+    <tr><td><code>$lt</code> <code>$lte</code> <code>$gt</code> <code>$gte</code> <code>$ne</code></td><td>&lt; &nbsp; ≤ &nbsp; &gt; &nbsp; ≥ &nbsp; not equal</td></tr>
+    <tr><td><code>$in: [0, null]</code></td><td>is one of these values</td></tr>
+    <tr><td><code>$set: { status: 'Done' }</code></td><td>change a field to this value</td></tr>
+    <tr><td><code>$inc: { count: 1 }</code></td><td>add 1 (use <code>-1</code> to subtract)</td></tr>
+    <tr><td><code>result.matchedCount</code> / <code>result.deletedCount</code></td><td>how many documents matched / were deleted (0 → 404)</td></tr>
+  </table></div>
+
+  <div class="table-wrap"><table>
+    <tr><th>JavaScript you'll reach for</th><th>Does</th></tr>
+    <tr><td><code>Number(x)</code>, <code>isNaN(n)</code></td><td>text → number; is it Not-a-Number?</td></tr>
+    <tr><td><code>Math.trunc(n)</code></td><td>cut off the decimal part</td></tr>
+    <tr><td><code>String(x).trim()</code></td><td>as text, spaces at both ends removed</td></tr>
+    <tr><td><code>list[num - 1]</code></td><td>item number <code>num</code>, counting from 1</td></tr>
+    <tr><td><code>el.value</code> / <code>el.innerHTML</code></td><td>input box contents / div contents</td></tr>
+    <tr><td><code>array.filter(x =&gt; condition)</code></td><td>keep only the items where the condition is true</td></tr>
+  </table></div>
+</section>
+
+<!-- ===================================================== FIXES -->
+<section id="fix">
+  <h2>When something breaks</h2>
+  <div class="table-wrap"><table>
+    <tr><th>You see</th><th>Why</th><th>Fix</th></tr>
+    <tr><td><i>'node' is not recognized</i></td><td>Node isn't installed, or the terminal was opened before installing</td><td>Install Node.js, then close VS Code completely and reopen it</td></tr>
+    <tr><td><i>npm.ps1 cannot be loaded… running scripts is disabled</i></td><td>PowerShell's safety setting</td><td>Use <code>npm.cmd</code>, or run <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> once</td></tr>
+    <tr><td><i>test.cmd is not recognized</i></td><td>PowerShell needs <code>.\</code>, or you're in the wrong folder</td><td>Type <code>.\test.cmd</code>; check with <code>dir</code> that test.cmd is in this folder</td></tr>
+    <tr><td><i>Windows protected your PC</i></td><td>SmartScreen doesn't know the tester</td><td>More info → Run anyway</td></tr>
+    <tr><td><i>Cannot find module 'express'</i></td><td>Packages not installed in this folder</td><td><code>npm install</code> (internet), or run <code>.\test.cmd start</code> once, or unzip the teacher's node_modules.zip here</td></tr>
+    <tr><td><i>Cannot find module './stack.js'</i></td><td>Wrong file name or folder</td><td>Check spelling, and that the file is in the same folder</td></tr>
+    <tr><td><i>EADDRINUSE: address already in use :::3000</i></td><td>Another server is still running on that port</td><td>Find its terminal and press <kbd>Ctrl</kbd> + <kbd>C</kbd>, or close that terminal (bin icon)</td></tr>
+    <tr><td><i>MongoServerSelectionError</i> or <i>ECONNREFUSED 127.0.0.1:27017</i></td><td>No MongoDB running</td><td>Use the <a href="#trick">kit trick</a> (<code>.\test.cmd start</code>)</td></tr>
+    <tr><td>Browser shows <i>Cannot GET /</i></td><td><code>public/index.html</code> missing, or the <code>express.static</code> line missing</td><td>Check the folder is called <code>public</code> and has <code>index.html</code></td></tr>
+    <tr><td>Browser shows <i>Cannot POST /items</i></td><td>No route matches the form's <code>action</code> and <code>method</code></td><td>Make <code>action="/items"</code> and <code>app.post('/items', ...)</code> match exactly</td></tr>
+    <tr><td>Stored values are <code>undefined</code>, or <code>req.body</code> is empty</td><td>Missing <code>express.urlencoded</code>, or the input has no <code>name</code>, or a misspelled name</td><td>Check the <code>app.use</code> lines and every <code>name="..."</code></td></tr>
+    <tr><td>Numbers stored as <code>"5"</code> in quotes; the "less than" list is wrong</td><td>Form values are text</td><td><code>Number(req.body.price)</code></td></tr>
+    <tr><td>GET answers <code>{}</code> instead of a list</td><td>Missing <code>await</code> or <code>.toArray()</code></td><td><code>await things.find({}).toArray()</code></td></tr>
+    <tr><td>Button does nothing</td><td>Wrong ID, script not loaded, or a JavaScript error</td><td><kbd>F12</kbd> → Console shows the error in red with a line number</td></tr>
+    <tr><td><code>undefined</code> appears in the answer box</td><td>Index off by one, or a missing <code>return</code></td><td><code>list[num - 1]</code>; check every path ends in <code>return</code></td></tr>
+    <tr><td>You changed the code but nothing changed</td><td>File not saved, or the server still runs the old code</td><td><kbd>Ctrl</kbd> + <kbd>S</kbd>; stop the server (<kbd>Ctrl</kbd> + <kbd>C</kbd>) and start it again; refresh the page</td></tr>
+    <tr><td>Database code runs, nothing is stored, no error</td><td>Old callback style from the slides</td><td>Use <code>async</code>/<code>await</code> as on this page</td></tr>
+    <tr><td><i>SyntaxError: Unexpected token</i></td><td>A bracket, quote or comma is missing or extra</td><td>Go to the line number it gives; VS Code underlines it in red</td></tr>
+  </table></div>
+</section>
+
+<!-- ===================================================== VIVA -->
+<section id="viva">
+  <h2>Viva questions</h2>
+  <p class="sub">Short answers you can say out loud.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Question</th><th>Answer</th></tr>
+    <tr><td>What is a closure?</td><td>A function together with the variables from the outer function it was created in. It remembers them even after the outer function has returned.</td></tr>
+    <tr><td>What is lexical scoping?</td><td>A function can use the variables of the place where it is written. An inner function sees the outer function's variables.</td></tr>
+    <tr><td>Why use closures?</td><td>To keep data private (a counter, a balance, a list) while letting chosen functions use it.</td></tr>
+    <tr><td>What is an anonymous function?</td><td>A function without a name, usually stored in a variable or passed as an argument, like <code>let sum = function (a, b) { ... }</code>.</td></tr>
+    <tr><td>What is an IIFE?</td><td>An Immediately Invoked Function Expression: a function that runs as soon as it's defined, <code>(function () { ... })();</code>.</td></tr>
+    <tr><td><code>let</code>, <code>const</code>, <code>var</code>?</td><td><code>let</code> can change and lives inside its block; <code>const</code> can't be reassigned; <code>var</code> is the older form, scoped to the whole function.</td></tr>
+    <tr><td><code>==</code> vs <code>===</code>?</td><td><code>===</code> compares value and type (<code>"5" === 5</code> is false). <code>==</code> converts types first. Use <code>===</code>.</td></tr>
+    <tr><td>What is NaN?</td><td>"Not a Number", the result of a failed conversion like <code>Number("abc")</code>. Test with <code>isNaN()</code>.</td></tr>
+    <tr><td>What is the DOM?</td><td>The page as objects JavaScript can read and change, for example <code>document.getElementById("x").value</code>.</td></tr>
+    <tr><td>What is an event handler?</td><td>A function that runs when something happens: <code>onclick</code>, <code>onchange</code>, <code>onsubmit</code>.</td></tr>
+    <tr><td>HTML vs XHTML?</td><td>XHTML is HTML written with XML's strict rules: lowercase tags, every tag closed, attributes quoted, a proper doctype.</td></tr>
+    <tr><td>Stack vs queue?</td><td>Stack is Last In First Out (push/pop at the top). Queue is First In First Out (enqueue at the back, dequeue from the front).</td></tr>
+    <tr><td>What is a module in Node?</td><td>A separate file whose chosen functions are shared with <code>module.exports</code> and loaded with <code>require()</code>.</td></tr>
+    <tr><td>What is Node.js?</td><td>A program that runs JavaScript outside the browser, on Chrome's V8 engine. Used to build servers.</td></tr>
+    <tr><td>What is npm? What does <code>npm start</code> do?</td><td>Node's package manager. <code>npm start</code> runs the <code>start</code> script written in <code>package.json</code>.</td></tr>
+    <tr><td>What is <code>package.json</code>?</td><td>The project's description file: name, scripts, and the packages it depends on.</td></tr>
+    <tr><td>What is Express?</td><td>A Node.js framework for writing web servers and APIs with routes like <code>app.get</code> and <code>app.post</code>.</td></tr>
+    <tr><td>What is middleware?</td><td>A function that runs on every request before your route, for example <code>express.urlencoded()</code>, which fills <code>req.body</code> from a form.</td></tr>
+    <tr><td><code>req.params</code> vs <code>req.body</code>?</td><td><code>req.params</code> comes from the path (<code>/items/:itemId</code>); <code>req.body</code> comes from the submitted form or JSON.</td></tr>
+    <tr><td>GET vs POST vs PUT vs DELETE?</td><td>Read, create, update, delete: CRUD. GET has no body; POST and PUT carry data in the body.</td></tr>
+    <tr><td>What is REST?</td><td>A style of API where URLs name resources (<code>/items</code>) and HTTP methods say what to do with them.</td></tr>
+    <tr><td>What is JSON?</td><td>A text format for data that looks like JavaScript objects and arrays. APIs send and receive it.</td></tr>
+    <tr><td>What is MongoDB?</td><td>A NoSQL database that stores JSON-like documents in collections instead of rows in tables.</td></tr>
+    <tr><td>Collection vs document?</td><td>A collection is like a table; a document is like a row, stored as an object with fields.</td></tr>
+    <tr><td>What do <code>$set</code> and <code>$inc</code> do?</td><td><code>$set</code> changes a field to a value; <code>$inc</code> adds a number to a field (negative to subtract).</td></tr>
+    <tr><td>Why <code>async</code>/<code>await</code>?</td><td>Database calls take time and return a Promise. <code>await</code> waits for the result; the function must be marked <code>async</code>.</td></tr>
+    <tr><td>Status codes 200, 201, 400, 404?</td><td>OK, Created, Bad Request, Not Found.</td></tr>
+    <tr><td>Why <code>Number()</code> on form data?</td><td>Everything from a form arrives as text; numbers must be converted to be stored, compared and added correctly.</td></tr>
+    <tr><td>What is a port?</td><td>A number that identifies which program on a computer receives a network request, like 3000.</td></tr>
+  </table></div>
+</section>
+
+</main>
+
+<footer>
+  <p><b>About the teacher's WebLab.zip:</b> the closures and scope slides (day 6 and 7) and the <code>adv_js_examples</code> folder are good extra reading for Part A. The Node and Express slides cover the same ideas as this page. The MongoDB slide uses the old callback style (see the trap in <a href="#node">Node + MongoDB</a>). <code>node_modules.zip</code> holds Express 5 and the MongoDB 6 driver, which you can unzip into a Part B folder if <code>npm install</code> won't work; ignore the older copy inside <code>node_express_examples.zip</code>. React isn't in the program list, so skip it for this exam.</p>
+  <p>Every program on this page was run and checked: Part A in a real browser and in Node, Part B against a real MongoDB, the practice kits with their own testers.</p>
+  <p><a href="#start">Back to the top</a></p>
+</footer>
+
+</div>
+
+
+<script>
+(function () {
+  var EXAM = new Date('2026-12-04T11:00:00+05:30');
+  var STORE = 'fsd-guide-plan-v1';
+
+  function at(s) { return new Date(s + ':00+05:30'); }
+
+  // ---------- saved ticks ----------
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (e) { saved = {}; }
+  function save() {
+    try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch (e) { /* storage unavailable: ticks last until the page closes */ }
+  }
+  var boxes = document.querySelectorAll('.plan input[type=checkbox]');
+  Array.prototype.forEach.call(boxes, function (box) {
+    var key = box.getAttribute('data-key');
+    var block = box.closest('.block');
+    box.checked = !!saved[key];
+    if (block) block.classList.toggle('checked', box.checked);
+    box.addEventListener('change', function () {
+      saved[key] = box.checked;
+      if (block) block.classList.toggle('checked', box.checked);
+      save();
+    });
+  });
+
+  // ---------- now / countdown ----------
+  var blocks = Array.prototype.slice.call(document.querySelectorAll('.plan .block'));
+  function fmtLeft(ms) {
+    var mins = Math.max(0, Math.floor(ms / 60000));
+    var h = Math.floor(mins / 60), m = mins % 60;
+    return h + ' h ' + (m < 10 ? '0' : '') + m + ' min';
+  }
+  function tick() {
+    var now = new Date();
+    var left = EXAM - now;
+    var num = document.getElementById('countNum');
+    var label = document.getElementById('countLabel');
+    var nowEl = document.getElementById('countNow');
+    if (left > 0) {
+      num.textContent = fmtLeft(left);
+      label.textContent = 'until the exam · Friday 4 December, 11:00 AM IST';
+    } else {
+      num.textContent = 'Exam time';
+      label.textContent = 'Read the Brief twice, use the exact names, run the tests often.';
+    }
+    var current = null;
+    blocks.forEach(function (b) {
+      var s = at(b.getAttribute('data-start')), e = at(b.getAttribute('data-end'));
+      b.classList.remove('now', 'past');
+      var old = b.querySelector('.tag');
+      if (old) old.remove();
+      if (now >= s && now < e) {
+        b.classList.add('now');
+        current = b;
+        var t = document.createElement('span');
+        t.className = 'tag';
+        t.textContent = 'Now';
+        b.querySelector('h4').appendChild(t);
+      } else if (now >= e) {
+        b.classList.add('past');
+      }
+    });
+    if (current) {
+      var title = current.querySelector('h4').firstChild.textContent.trim();
+      nowEl.innerHTML = '';
+      nowEl.appendChild(document.createTextNode('Right now: '));
+      var a = document.createElement('a');
+      a.href = '#plan';
+      a.textContent = title;
+      nowEl.appendChild(a);
+    } else if (now < at(blocks[0].getAttribute('data-start'))) {
+      nowEl.textContent = 'The plan starts at 12:30 PM. Start the setup now if you can.';
+    } else {
+      nowEl.textContent = '';
+    }
+  }
+  tick();
+  setInterval(tick, 30000);
+
+  // ---------- copy buttons ----------
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.copy') : null;
+    if (!btn) return;
+    var pre = btn.closest('.code').querySelector('pre');
+    var text = pre.textContent;
+    function done(msg) {
+      btn.textContent = msg;
+      setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+    }
+    function selectIt() {
+      try {
+        var r = document.createRange();
+        r.selectNodeContents(pre);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(r);
+        done('Selected: press Ctrl+C');
+      } catch (err) { done('Select it by hand'); }
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done('Copied'); }).catch(selectIt);
+      } else {
+        selectIt();
+      }
+    } catch (err) { selectIt(); }
+  });
+
+  // ---------- highlight the section you're reading ----------
+  var links = Array.prototype.slice.call(document.querySelectorAll('#sectionNav a'));
+  var byId = {};
+  links.forEach(function (l) { byId[l.getAttribute('href').slice(1)] = l; });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          links.forEach(function (l) { l.classList.remove('on'); });
+          var l = byId[en.target.id];
+          if (l) {
+            l.classList.add('on');
+            var nav = document.getElementById('sectionNav');
+            var left = l.offsetLeft - nav.clientWidth / 2 + l.clientWidth / 2;
+            nav.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+          }
+        }
+      });
+    }, { rootMargin: '-35% 0px -60% 0px' });
+    document.querySelectorAll('main > section').forEach(function (s) { io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>

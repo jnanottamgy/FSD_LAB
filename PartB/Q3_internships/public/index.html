@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Internship Tracking</title>
+</head>
+<body>
+  <h1>Internship Tracking System</h1>
+
+  <form method="post" action="/internships">
+    Student ID: <input type="text" name="Student_ID" required><br><br>
+    Name:       <input type="text" name="Name" required><br><br>
+    Company:    <input type="text" name="Company" required><br><br>
+    Duration:   <input type="text" name="Duration" placeholder="e.g. 6 months" required><br><br>
+    <button type="submit">Save Internship</button>
+  </form>
+
+  <h2>Mark internship as completed (sends a PUT request)</h2>
+  Student ID: <input type="text" id="doneId">
+  <button type="button" onclick="markCompleted()">Mark Completed</button>
+  <p id="msg"></p>
+
+  <p>
+    <a href="/internships/infosys">Students at Infosys</a> |
+    <a href="/internships">All internships</a>
+  </p>
+
+  <script>
+    async function markCompleted() {
+      const id = document.getElementById('doneId').value;
+      const response = await fetch('/internships/' + id, { method: 'PUT' });
+      document.getElementById('msg').textContent = await response.text();
+    }
+  </script>
+</body>
+</html>

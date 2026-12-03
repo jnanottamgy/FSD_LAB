@@ -1,0 +1,11 @@
+{
+  "name": "student-exam-fee",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4",
+    "mongodb": "^6"
+  }
+}

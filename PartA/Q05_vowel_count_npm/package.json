@@ -1,0 +1,9 @@
+{
+  "name": "vowel-count",
+  "version": "1.0.0",
+  "description": "Counts each vowel in a string",
+  "main": "vowel.js",
+  "scripts": {
+    "start": "node vowel.js"
+  }
+}

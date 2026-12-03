@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Q1 - translate()</title>
+</head>
+<body>
+  <h2>Q1: translate() - double every consonant with an "o" in between</h2>
+
+  <script>
+    // translate("this is fun") should give "tothohisos isos fofunon"
+    function translate(text) {
+      let consonants = "bcdfghjklmnpqrstvwxyz";   // every letter that is NOT a vowel
+      let result = "";                            // we build the answer here, one piece at a time
+
+      for (let i = 0; i < text.length; i++) {     // look at each character one by one
+        let ch = text[i];
+
+        if (consonants.includes(ch.toLowerCase())) {
+          result = result + ch + "o" + ch;        // consonant: t -> tot
+        } else {
+          result = result + ch;                   // vowel / space / symbol: keep as it is
+        }
+      }
+      return result;
+    }
+
+    // ---- show the output ----
+    let input = "this is fun";
+    let output = translate(input);
+
+    document.write("Input: " + input + "<br>");
+    document.write("Output: " + output);
+    console.log(output);
+  </script>
+</body>
+</html>

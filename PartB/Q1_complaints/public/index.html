@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Complaint Management</title>
+</head>
+<body>
+  <h1>Complaint Management</h1>
+
+  <h2>Submit a complaint</h2>
+  <form method="post" action="/complaints">
+    Complaint ID: <input type="text" name="complaintId" required><br><br>
+    User Name:    <input type="text" name="userName" required><br><br>
+    Issue:        <input type="text" name="issue" required><br><br>
+    <button type="submit">Submit Complaint</button>
+  </form>
+
+  <h2>Update status (sends a PUT request)</h2>
+  Complaint ID: <input type="text" id="updId">
+  <select id="updStatus">
+    <option>In Progress</option>
+    <option>Resolved</option>
+  </select>
+  <button type="button" onclick="updateStatus()">Update</button>
+  <p id="msg"></p>
+
+  <p>
+    <a href="/complaints/pending">Show pending complaints</a> |
+    <a href="/complaints">Show all complaints</a>
+  </p>
+
+  <script>
+    // HTML forms can only send GET/POST, so we use fetch() to send PUT
+    async function updateStatus() {
+      const id = document.getElementById('updId').value;
+      const status = document.getElementById('updStatus').value;
+      const response = await fetch('/complaints/' + id, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: status })
+      });
+      document.getElementById('msg').textContent = await response.text();
+    }
+  </script>
+</body>
+</html>
