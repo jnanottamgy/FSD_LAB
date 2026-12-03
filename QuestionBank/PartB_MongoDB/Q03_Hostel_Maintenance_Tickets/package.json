@@ -1,0 +1,8 @@
+{
+  "name": "hostel-maintenance-tickets",
+  "private": true,
+  "dependencies": {
+    "express": "^4",
+    "mongodb": "^6"
+  }
+}

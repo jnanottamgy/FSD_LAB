@@ -1,6 +1,20 @@
 # FSD Lab (23CSL57): exam prep
 
-**Start here:** double-click `STUDY_GUIDE.html`. It opens in your browser and works without internet. It has the
+**New: the 32-program question bank.** Double-click `QuestionBank/QUESTION_BANK_GUIDE.html`. It shows how all
+32 programs come from 3 patterns, explains how the exam works (the practice-kit video, QuizBeacon, the Brief),
+has tonight's plan, and every answer with the cases it passed. The answers themselves are in:
+
+| Folder | What's inside |
+| --- | --- |
+| `QuestionBank/PartA_Closures/` | Q01 to Q16: closure pages (`index.html` given, `script.js` is the answer). Q01 to Q08 are converters, Q09 to Q16 are counters |
+| `QuestionBank/PartB_MongoDB/` | Q01 to Q16: Express + MongoDB apps, each with `server.js`, `public/index.html`, `package.json`, `setup.sh`, `start.sh` |
+
+Only the question titles were announced: the question bank guessed the ids, messages, ranges and routes. In the
+exam, the Brief's names win; the patterns stay the same.
+
+## The first guide
+
+Double-click `STUDY_GUIDE.html`. It opens in your browser and works without internet. It has the
 study plan, Windows setup, how to use the practice kits, every program explained from zero, the exam-day steps,
 a cheat sheet and viva questions.
 

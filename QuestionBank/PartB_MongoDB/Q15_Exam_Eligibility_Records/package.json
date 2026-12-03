@@ -1,0 +1,8 @@
+{
+  "name": "exam-eligibility-records",
+  "private": true,
+  "dependencies": {
+    "express": "^4",
+    "mongodb": "^6"
+  }
+}

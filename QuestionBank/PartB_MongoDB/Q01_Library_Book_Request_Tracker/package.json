@@ -1,0 +1,8 @@
+{
+  "name": "library-book-request-tracker",
+  "private": true,
+  "dependencies": {
+    "express": "^4",
+    "mongodb": "^6"
+  }
+}

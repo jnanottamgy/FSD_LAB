@@ -1,0 +1,8 @@
+{
+  "name": "hr-employee-salary-records",
+  "private": true,
+  "dependencies": {
+    "express": "^4",
+    "mongodb": "^6"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "lost-and-found-register",
+  "private": true,
+  "dependencies": {
+    "express": "^4",
+    "mongodb": "^6"
+  }
+}

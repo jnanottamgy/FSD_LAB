@@ -1,0 +1,8 @@
+{
+  "name": "student-exam-fee-records",
+  "private": true,
+  "dependencies": {
+    "express": "^4",
+    "mongodb": "^6"
+  }
+}

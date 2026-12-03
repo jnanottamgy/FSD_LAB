@@ -1,0 +1,8 @@
+{
+  "name": "product-final-price-listing",
+  "private": true,
+  "dependencies": {
+    "express": "^4",
+    "mongodb": "^6"
+  }
+}

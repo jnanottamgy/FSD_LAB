@@ -1,0 +1,8 @@
+{
+  "name": "course-enrollment-tracker",
+  "private": true,
+  "dependencies": {
+    "express": "^4",
+    "mongodb": "^6"
+  }
+}

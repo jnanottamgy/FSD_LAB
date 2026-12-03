@@ -1,0 +1,8 @@
+{
+  "name": "event-registration-tracker",
+  "private": true,
+  "dependencies": {
+    "express": "^4",
+    "mongodb": "^6"
+  }
+}

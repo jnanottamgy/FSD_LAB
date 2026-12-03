@@ -1,0 +1,8 @@
+{
+  "name": "student-startup-ideas-portal",
+  "private": true,
+  "dependencies": {
+    "express": "^4",
+    "mongodb": "^6"
+  }
+}
