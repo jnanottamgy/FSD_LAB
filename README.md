@@ -1,5 +1,7 @@
 # FSD Lab (23CSL57): exam prep
 
+**Only 30 minutes? Open `FSD_30MIN_CRAM.pdf`** (6 pages, minute-by-minute plan on page 1).
+
 **Exam morning? Open `FSD_EXAM_CRAM.pdf`.** Learn 2 programs, write all 32: pages 1–15 teach the closure page (Part A) and the MongoDB app (Part B) line by line, with the exam playbook and viva. Pages 16–41 have all 32 tested answers for lookups.
 
 **New: the 32-program question bank.** Double-click `QuestionBank/QUESTION_BANK_GUIDE.html`. It shows how all
