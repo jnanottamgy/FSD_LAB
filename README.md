@@ -1,10 +1,9 @@
 # FSD Lab (23CSL57): exam prep
 
-**New: the DBMS mini-project.** `Samaya_DBMS_Project/` is *Samaya*, a campus time bank: one hour of help earns one
-time credit, every credit is a double-entry ledger row, and 10 triggers, 8 views and every constraint enforce the
-rules inside the database. Run `node server.js` in that folder (Node 22.13+, nothing to install) and open
-http://localhost:4000. Start with its `README.md`; the 7-minute demo is in `docs/DEMO_SCRIPT.md`, the report in
-`docs/REPORT.md` and viva answers in `docs/VIVA.md`.
+**The DBMS mini-project has its own repository: [jnanottamgy/SAMAYA](https://github.com/jnanottamgy/SAMAYA).**
+*Samaya* is a campus time bank: one hour of help earns one time credit, every credit is a double-entry ledger row,
+and 10 triggers, 8 views and every constraint enforce the rules inside the database. Its README explains how to run
+it; the 7-minute demo, the report and the viva answers are in its `docs/` folder.
 
 **New: the 32-program question bank.** Double-click `QuestionBank/QUESTION_BANK_GUIDE.html`. It shows how all
 32 programs come from 3 patterns, explains how the exam works (the practice-kit video, QuizBeacon, the Brief),
